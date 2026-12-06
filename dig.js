@@ -1,5 +1,5 @@
 "use strict";
-// Archaeology dig: ⛏ Archaeology dig in the menu (Play and compete). Every city has three dig sites (a roped-off trench with a spoil heap and a sieve, near some of its sights). Stand by one and open the
+// Archaeology dig: ⛏ Archaeology dig in the menu (Play and compete). Every city (and Ner place, on its plaza) has three dig sites (a roped-off trench with a spoil heap and a sieve, near some of its sights). Stand by one and open the
 // menu to dig: a grid of sand covers three buried finds, and you have 40 strokes. The BRUSH takes one layer off one square (and you can drag it); it never harms anything. The TROWEL takes two layers off one
 // square and one off its four neighbours for two strokes, which is quicker, but a trowel that lands on a find cracks it (a cracked find is worth less). A speck of colour shows through the sand when something
 // lies just under it, so brush first, and trowel where there is only sand. Find all three and every one is taken out and written up: it pays its worth (less for cracks, 25% more if none cracked) and is kept in
@@ -8,7 +8,7 @@
 
 const Dig = (() => {
   const T = THREE, COLS = 8, ROWS = 6, CELL = 60, STROKES = 40, REST = 3 * 60000, REACH = 28, BONUS = 400, KEY = "rome-dig";
-  const CITIES = { rome: "Rome", delhi: "Delhi", cancun: "Cancún", beijing: "Beijing" };
+  const CITIES = { rome: "Rome", delhi: "Delhi", cancun: "Cancún", beijing: "Beijing", ner: "Ner place (fake)" };
   const SITE_NEAR = {                                                       // the sights each city's three sites stand near
     rome: ["forum", "palatine", "hercules"], delhi: ["d-haveli", "d-serai", "d-katra"], cancun: ["c-castillo", "c-warriors", "c-cenote"], beijing: ["b-heaven", "b-drum", "b-hutong"],
   };
@@ -17,7 +17,11 @@ const Dig = (() => {
     ["amphora", "rome", "🏺", "Olive-oil amphora", 40, "Amphorae carried oil, wine and fish sauce. The broken ones were piled up into a hill in Rome, Monte Testaccio, still about 35 metres high and made of tens of millions of jars."],
     ["denarius", "rome", "🪙", "Silver denarius of Hadrian", 60, "Hadrian's coins show him with a beard, a new fashion: the emperors before him were clean-shaven. A denarius was roughly a day's pay for a soldier."],
     ["lamp", "rome", "🕯️", "Clay oil lamp", 30, "Romans lit their homes with lamps that burned olive oil, made in moulds by the thousand. The light was small and flickering."],
-    ["ner", "rome", "🖤", "Ner", 40, "Ners are ners because ners are ners."],
+    ["ner", "ner", "🧑", "Ner", 40, "Ners are ners because ners are ners."],
+    ["nercoin", "ner", "🪙", "Ner coin", 30, "A coin with a Ner on one side and a Ner on the other. Nobody can agree which side is up."],
+    ["nermask", "ner", "🎭", "Ner mask", 60, "Worn at the old Ner festivals, so the Ners could not tell which Ner was which."],
+    ["nervase", "ner", "🏺", "Ner vase", 45, "A black and white vase for keeping Ner in. It was found empty, which is how Ner is best kept."],
+    ["nerkey", "ner", "🗝️", "Ner key", 70, "It opens the door of the Ner store. Or it opens nothing: with Ner it is hard to tell."],
     ["gladius", "rome", "🗡️", "Legionary's gladius", 80, "The short sword of the legions, about half a metre long, made for stabbing in a tight line of shields."],
     ["ring", "rome", "💍", "Signet ring", 70, "Romans pressed their rings into wax to seal letters and contracts, the way we sign our names."],
     ["tablet", "rome", "📜", "Wax writing tablet", 50, "Children and clerks wrote on wax with a pointed stylus, then smoothed the wax flat to write again."],
@@ -52,9 +56,11 @@ const Dig = (() => {
 
   let scene = null, shown = [], key = "", sites = {}, siteT = 1.5, noted = new Set(), tab = "dig", cur = null, noteT = 0;
   const period = () => (era === "modern" ? "modern" : skin ? "mid" : "ancient");
+  const where = () => (typeof NerPlace !== "undefined" && NerPlace.active ? "ner" : city);        // Ner place is "in Rome" for the rest of the game, but it has its own dig sites and finds
 
   // ---- where the sites are: the first clear patch near each sight (the same for everybody)
   function pickSites() {
+    if (where() === "ner") return NerPlace.digSites().map(([x, z, yaw], i) => ({ x, z, yaw, id: `ner:${i}`, near: "ner" }));      // (fixed places on the plaza)
     const saved = dynBlockers.map((d) => d.on); dynBlockers.forEach((d) => { d.on = false; });
     const out = [], hs = typeof MountHire !== "undefined" ? MountHire.site : null;                       // (not on top of the mount hire stand)
     try {
@@ -95,16 +101,16 @@ const Dig = (() => {
   }
   function rebuild() {
     for (const s of shown) scene.remove(s.g); shown = [];
-    key = `${city}|${period()}`;
+    key = `${where()}|${period()}`;
     for (const s of sites[key] || []) { const g = make(); g.position.set(s.x, groundAt(s.x, s.z), s.z); g.rotation.y = s.yaw; g.children.forEach((o) => { if (o.userData.label) o.visible = false; }); scene.add(g); shown.push({ g, s }); }
   }
-  const here = () => sites[`${city}|${period()}`] || [];
+  const here = () => sites[`${where()}|${period()}`] || [];
   const nearest = () => { let best = null, bd = 1e9; for (const s of here()) { const d = Math.hypot(player.x - s.x, player.z - s.z); if (d < bd) { bd = d; best = s; } } return best ? { s: best, d: bd } : null; };
 
   // ---- the dig
   const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   function newDig(site) {
-    const pool = shuffle(ARTS.filter((a) => a.city === city)).sort((a, b) => (found(a) ? 1 : 0) - (found(b) ? 1 : 0)).slice(0, 3);       // finds you do not have come first
+    const pool = shuffle(ARTS.filter((a) => a.city === where())).sort((a, b) => (found(a) ? 1 : 0) - (found(b) ? 1 : 0)).slice(0, 3);       // finds you do not have come first
     const grid = Array.from({ length: ROWS }, () => Array(COLS).fill(2)), occ = Array.from({ length: ROWS }, () => Array(COLS).fill(-1)), items = [];
     pool.forEach((a, i) => {
       const [w, h] = a.worth >= 80 ? [3, 2] : a.worth >= 50 ? [2, 2] : [2, 1];
@@ -147,7 +153,7 @@ const Dig = (() => {
       coins += pay; lines.push({ it, pay, cond, isNew: !old });
     }
     let bonus = 0;
-    if (!store.bonus[city] && ARTS.filter((a) => a.city === city).every((a) => found(a))) { store.bonus[city] = 1; bonus = BONUS; }
+    if (!store.bonus[where()] && ARTS.filter((a) => a.city === where()).every((a) => found(a))) { store.bonus[where()] = 1; bonus = BONUS; }
     store.last[cur.site.id] = Date.now(); save();
     if (coins + bonus) Vitals.coins += coins + bonus;
     cur.sum = { lines, coins, bonus, clean, missed: cur.items.length - got.length };
@@ -251,8 +257,8 @@ const Dig = (() => {
   }
   function update(dt) {
     if (!scene || typeof started === "undefined" || !started) return;
-    const k = `${city}|${period()}`;
-    if (!sites[k] && mode === "walk" && SITE_NEAR[city]) { siteT -= dt; if (siteT <= 0) { sites[k] = pickSites(); siteT = 1.5; } }
+    const k = `${where()}|${period()}`;
+    if (!sites[k] && mode === "walk" && (SITE_NEAR[where()] || where() === "ner")) { siteT -= dt; if (siteT <= 0) { sites[k] = pickSites(); siteT = 1.5; } }
     if (k !== key || (sites[k] && shown.length !== sites[k].length)) rebuild();
     noteT -= dt; if (noteT > 0) return; noteT = 0.5;
     for (const s of shown) {

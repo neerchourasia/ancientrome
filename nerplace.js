@@ -3,6 +3,7 @@
 // with the name over it, trees and lamps, a few houses, and the Ner store, a shop you can walk into (interiors.js, the kind "ner") that sells Ner, which comes from here ("From Ner place" in shopkeep.js).
 // Like car and plane space (nercarspace.js) it is not a city of its own: it is built far away from the others (x = 40000; the game server clamps positions to 20000, which does no harm), so you are still
 // "in Rome" as far as everything else is concerned, and the walls of the map (BOUNDS) and the map window (MAP) are swapped for the edges of the place while you are in it.
+// It also has three archaeology dig sites (dig.js asks for them with digSites) with finds of their own.
 // Depends on game.js, interiors.js (addHouse) and physics.js at run time.
 
 const NerPlace = (() => {
@@ -112,6 +113,9 @@ const NerPlace = (() => {
     toast("You are back.");
   }
 
+  // the three dig sites of dig.js (x, z, yaw): two just inside the gate and one behind the Ner store, each facing the fountain or the store
+  const DIG = [[-48, 72, 0, 45], [48, 72, 0, 45], [0, -88, 0, -45]];
+  const digSites = () => DIG.map(([x, z, tx, tz]) => [OX + x, z, Math.atan2(tx - x, tz - z)]);
   const toggle = () => (active ? leave() : enter());
-  return { enter, leave, toggle, get active() { return active; }, FIELD };
+  return { enter, leave, toggle, get active() { return active; }, FIELD, digSites };
 })();
