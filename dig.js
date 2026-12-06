@@ -62,9 +62,11 @@ const Dig = (() => {
     if (maskCv) return maskCv;
     const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d");
     const blob = (cx, cy, rx, ry, rot, fill) => { x.beginPath(); x.ellipse(cx, cy, rx, ry, rot, 0, Math.PI * 2); x.fillStyle = fill; x.fill(); };
+    x.translate(0, -8);                                                                                  // (the whole picture a little up, and the face a little left, so the face is in the middle)
     x.lineCap = "round"; x.strokeStyle = "#e0583a"; x.lineWidth = 9;                                    // the ribbons
     x.beginPath(); x.moveTo(104, 30); x.quadraticCurveTo(122, 48, 108, 76); x.stroke();
     x.beginPath(); x.moveTo(6, 118); x.quadraticCurveTo(10, 96, 24, 88); x.stroke();
+    x.translate(-4, 0);
     x.beginPath(); x.ellipse(68, 72, 38, 46, 0, 0, Math.PI * 2); x.fillStyle = "#ffffff"; x.fill();     // the white mask with a dashed gold edge
     x.setLineDash([7, 7]); x.strokeStyle = "#f2b705"; x.lineWidth = 4; x.stroke(); x.setLineDash([]);
     blob(54, 62, 6, 10, 0.1, "#a86400"); blob(82, 56, 6, 11, -0.1, "#a86400");                          // the eyes
