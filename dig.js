@@ -17,7 +17,7 @@ const Dig = (() => {
     ["amphora", "rome", "🏺", "Olive-oil amphora", 40, "Amphorae carried oil, wine and fish sauce. The broken ones were piled up into a hill in Rome, Monte Testaccio, still about 35 metres high and made of tens of millions of jars."],
     ["denarius", "rome", "🪙", "Silver denarius of Hadrian", 60, "Hadrian's coins show him with a beard, a new fashion: the emperors before him were clean-shaven. A denarius was roughly a day's pay for a soldier."],
     ["lamp", "rome", "🕯️", "Clay oil lamp", 30, "Romans lit their homes with lamps that burned olive oil, made in moulds by the thousand. The light was small and flickering."],
-    ["ner", "ner place", "N", "ner", 40, "Ners are ners because ners are ners"],
+    ["ner", "rome", "🖤", "Ner", 40, "Ners are ners because ners are ners."],
     ["gladius", "rome", "🗡️", "Legionary's gladius", 80, "The short sword of the legions, about half a metre long, made for stabbing in a tight line of shields."],
     ["ring", "rome", "💍", "Signet ring", 70, "Romans pressed their rings into wax to seal letters and contracts, the way we sign our names."],
     ["tablet", "rome", "📜", "Wax writing tablet", 50, "Children and clerks wrote on wax with a pointed stylus, then smoothed the wax flat to write again."],
