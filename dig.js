@@ -56,14 +56,12 @@ const Dig = (() => {
 
   let scene = null, shown = [], key = "", sites = {}, siteT = 1.5, noted = new Set(), tab = "dig", cur = null, noteT = 0;
   const period = () => (era === "modern" ? "modern" : skin ? "mid" : "ancient");
-  // the Ner mask has a picture of its own, drawn here (a white mask with brown eyes and a straight mouth, a blue mask behind it and red ribbons), where the other finds have an emoji
+  // the Ner mask has a picture of its own, drawn here (a white mask with brown eyes and a straight mouth, and red ribbons), where the other finds have an emoji
   let maskCv = null;
   function nerMask() {
     if (maskCv) return maskCv;
     const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d");
     const blob = (cx, cy, rx, ry, rot, fill) => { x.beginPath(); x.ellipse(cx, cy, rx, ry, rot, 0, Math.PI * 2); x.fillStyle = fill; x.fill(); };
-    blob(34, 34, 32, 36, -0.25, "#4a7fd8");                                                              // the blue mask behind
-    x.beginPath(); x.moveTo(8, 38); x.quadraticCurveTo(26, 26, 46, 34); x.quadraticCurveTo(28, 54, 8, 38); x.fillStyle = "#1f3a63"; x.fill();
     x.lineCap = "round"; x.strokeStyle = "#e0583a"; x.lineWidth = 9;                                    // the ribbons
     x.beginPath(); x.moveTo(104, 30); x.quadraticCurveTo(122, 48, 108, 76); x.stroke();
     x.beginPath(); x.moveTo(6, 118); x.quadraticCurveTo(10, 96, 24, 88); x.stroke();
