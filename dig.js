@@ -56,6 +56,24 @@ const Dig = (() => {
 
   let scene = null, shown = [], key = "", sites = {}, siteT = 1.5, noted = new Set(), tab = "dig", cur = null, noteT = 0;
   const period = () => (era === "modern" ? "modern" : skin ? "mid" : "ancient");
+  // the Ner mask has a picture of its own, drawn here (a white mask with brown eyes and a straight mouth, a blue mask behind it and red ribbons), where the other finds have an emoji
+  let maskCv = null;
+  function nerMask() {
+    if (maskCv) return maskCv;
+    const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d");
+    const blob = (cx, cy, rx, ry, rot, fill) => { x.beginPath(); x.ellipse(cx, cy, rx, ry, rot, 0, Math.PI * 2); x.fillStyle = fill; x.fill(); };
+    blob(34, 34, 32, 36, -0.25, "#4a7fd8");                                                              // the blue mask behind
+    x.beginPath(); x.moveTo(8, 38); x.quadraticCurveTo(26, 26, 46, 34); x.quadraticCurveTo(28, 54, 8, 38); x.fillStyle = "#1f3a63"; x.fill();
+    x.lineCap = "round"; x.strokeStyle = "#e0583a"; x.lineWidth = 9;                                    // the ribbons
+    x.beginPath(); x.moveTo(104, 30); x.quadraticCurveTo(122, 48, 108, 76); x.stroke();
+    x.beginPath(); x.moveTo(6, 118); x.quadraticCurveTo(10, 96, 24, 88); x.stroke();
+    x.beginPath(); x.ellipse(68, 72, 38, 46, 0, 0, Math.PI * 2); x.fillStyle = "#ffffff"; x.fill();     // the white mask with a dashed gold edge
+    x.setLineDash([7, 7]); x.strokeStyle = "#f2b705"; x.lineWidth = 4; x.stroke(); x.setLineDash([]);
+    blob(54, 62, 6, 10, 0.1, "#a86400"); blob(82, 56, 6, 11, -0.1, "#a86400");                          // the eyes
+    x.strokeStyle = "#7a3f00"; x.lineWidth = 9; x.beginPath(); x.moveTo(54, 90); x.lineTo(88, 83); x.stroke();      // the mouth
+    return (maskCv = c);
+  }
+  const custom = (a) => (a.id === "nermask" ? nerMask() : null);
   const where = () => (typeof NerPlace !== "undefined" && NerPlace.active ? "ner" : city);        // Ner place is "in Rome" for the rest of the game, but it has its own dig sites and finds
 
   // ---- where the sites are: the first clear patch near each sight (the same for everybody)
@@ -169,7 +187,9 @@ const Dig = (() => {
     for (const it of cur.items) {                                                                  // the buried finds (the sand hides them)
       g2.save(); g2.beginPath(); g2.rect(it.x * CELL, it.y * CELL, it.w * CELL, it.h * CELL); g2.clip();
       g2.fillStyle = "rgba(255,240,200,.14)"; g2.fillRect(it.x * CELL, it.y * CELL, it.w * CELL, it.h * CELL);
-      g2.font = `${Math.min(it.w, it.h * 1.4) * CELL * 0.78}px serif`; g2.textAlign = "center"; g2.textBaseline = "middle"; g2.fillText(it.a.pic, (it.x + it.w / 2) * CELL, (it.y + it.h / 2) * CELL + 3);
+      const im = custom(it.a), mx = (it.x + it.w / 2) * CELL, my = (it.y + it.h / 2) * CELL;
+      if (im) { const sz = Math.min(it.w, it.h * 1.4) * CELL * 0.9; g2.drawImage(im, mx - sz / 2, my - sz / 2, sz, sz); }
+      else { g2.font = `${Math.min(it.w, it.h * 1.4) * CELL * 0.78}px serif`; g2.textAlign = "center"; g2.textBaseline = "middle"; g2.fillText(it.a.pic, mx, my + 3); }
       if (it.cracks) { g2.strokeStyle = "#c0262b"; g2.lineWidth = 3; g2.beginPath(); g2.moveTo(it.x * CELL + 8, it.y * CELL + 8); g2.lineTo((it.x + it.w / 2) * CELL, (it.y + it.h / 2) * CELL - 6); g2.lineTo((it.x + it.w) * CELL - 10, (it.y + it.h) * CELL - 8); g2.stroke(); }
       g2.restore();
     }
@@ -242,7 +262,9 @@ const Dig = (() => {
       const grid = el("div", undefined, "pm-grid");
       for (const a of list) {
         const f = found(a), card = el("div", undefined, "pm-card" + (f ? " done" : ""));
-        card.append(el("div", f ? a.pic : "❔", "pm-ph"), el("strong", f ? tr(a.name) : "???"));
+        const ph = el("div", f && custom(a) ? undefined : f ? a.pic : "❔", "pm-ph");
+        if (f && custom(a)) { const im = document.createElement("img"); im.src = custom(a).toDataURL(); im.alt = a.name; im.style.height = "58px"; ph.append(im); }
+        card.append(ph, el("strong", f ? tr(a.name) : "???"));
         card.append(el("small", f ? `${tr("found")} ×${f.n} · ${tr("best")} ${f.best}%` : tr("not found yet")));
         if (f) card.append(el("small", tr(a.text)));
         grid.append(card);
@@ -269,5 +291,5 @@ const Dig = (() => {
   }
   function bind() { const b = $d("btn-dig"); if (b) b.addEventListener("click", open); const p = $d("digpanel"); if (p) p.addEventListener("click", (e) => { if (e.target.classList.contains("dclose")) { cv = null; } }); }
   function build(sc) { scene = sc; }
-  return { build, bind, open, update, ARTS, get store() { return store; }, get sites() { return here(); }, get cur() { return cur; }, newDig, brush, trowel, nearest };
+  return { build, bind, open, update, ARTS, nerMask, get store() { return store; }, get sites() { return here(); }, get cur() { return cur; }, newDig, brush, trowel, nearest };
 })();
