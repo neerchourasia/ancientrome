@@ -329,6 +329,7 @@ function wireInput(canvas) {
   $("#hd-close").addEventListener("click", closePanels); $("#hd-print").addEventListener("click", () => window.print());
   $("#btn-dgames").addEventListener("click", () => DGames.open());
   Challenge.bind();
+  Comeback.bind();
   $("#btn-nspace").addEventListener("click", () => NercarSpace.toggle());
   $("#btn-projects").addEventListener("click", () => { if (mode !== "walk" || panelOpen) { toast("Close what is open and stop the game first"); return; } openPanel("#projects"); });
   $("#btn-nplace").addEventListener("click", () => NerPlace.toggle());
@@ -1926,6 +1927,7 @@ function tick(dt) {
   Interiors.update(dt);
   Shopkeep.update(dt);
   Challenge.update(dt);
+  Comeback.update(dt);
   Tour.update(dt); Builds.update(dt); PeriodBuildings.update(dt); MountHire.update(dt); Dig.update(dt); Workshops.update(dt);
   Crowd.update(dt, clock);
   renderer.render(scene, camera);

@@ -218,5 +218,5 @@ const Social = (() => {
     load();
   }
 
-  return { invCode, unread: unreadTotal, bind, on, load, open, render, restore, snapshot, setRank, tier, rankText, get rank() { return { ...rank }; }, helloFriends: () => [...friends.values()].map((f) => ({ fid: f.fid, name: f.name })), list: () => [...friends.values()].map((f) => ({ fid: f.fid, name: f.name, online: !!f.online })) };
+  return { invCode, inviteLink, unread: unreadTotal, bind, on, load, open, render, restore, snapshot, setRank, tier, rankText, get rank() { return { ...rank }; }, helloFriends: () => [...friends.values()].map((f) => ({ fid: f.fid, name: f.name })), list: () => [...friends.values()].map((f) => ({ fid: f.fid, name: f.name, online: !!f.online })) };
 })();

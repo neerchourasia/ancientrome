@@ -23,6 +23,7 @@ const Gifts = (() => {
   const ymd = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   const daysBetween = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 86400000);
   const today = () => ymd();
+  const weekendNow = () => typeof Comeback !== "undefined" && Comeback.weekend();            // Saturday and Sunday: the gift of coins is double (comeback.js)
   const claimed = () => s.last === today();
   // the streak you would be on if you claimed now
   function nextStreak() {
@@ -38,6 +39,7 @@ const Gifts = (() => {
   function claim() {
     if (claimed()) { toast("You already took today's gift. Come back tomorrow!"); return; }
     const streak = nextStreak(), r = reward(streak);
+    if (weekendNow()) { r.coins *= 2; r.label += " ×2 (weekend!)"; }
     s.streak = streak; s.last = today(); s.total++; save();
     Vitals.coins += r.coins;
     if (r.food) Vitals.hunger = Math.min(100, Vitals.hunger + r.food);
@@ -53,7 +55,7 @@ const Gifts = (() => {
   function render() {
     const ready = !claimed();
     const b = $g("btn-gift");
-    if (b) { b.textContent = ready ? "🎁 Daily gift!" : "🎁 Daily gift"; b.classList.toggle("ready", ready); }
+    if (b) { b.textContent = ready ? (weekendNow() ? "🎁 Daily gift ×2!" : "🎁 Daily gift!") : "🎁 Daily gift"; b.classList.toggle("ready", ready); }
     const panel = $g("gift");
     if (!panel || !panel.classList.contains("show")) return;
     const streak = ready ? nextStreak() : s.streak, dayInWeek = (streak - 1) % 7;
