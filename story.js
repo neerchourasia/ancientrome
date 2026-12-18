@@ -1,5 +1,7 @@
 "use strict";
-// Story quests: 📖 Story in the menu. Each city has a story told in five chapters: Rome "The Lost Scroll", Old Delhi "The Emperor's Jewel", Cancún "The Serpent's Shadow", Beijing "The Jade Seal". Each chapter sends you
+// Story quests: 📖 Story in the menu. Each city tells a real legend from its own tradition in five chapters (not an invented tale): Rome "The Birth of Rome" (Aeneas and Vesta's fire, Romulus and Remus, the Sabine women,
+// Castor and Pollux at Lake Regillus, the geese of the Capitol), Old Delhi "The Pandavas' City" (the Mahabharata and Indraprastha), Cancún "The Hero Twins" (the Maya Popol Vuh) and Beijing "Legends of Beijing" (Nezha, the Weaver Girl
+// and the Cowherd, Hou Yi and Chang'e, Meng Jiangnu). The legends are retold briefly and are told as legends ("the story says"). Each chapter sends you
 // to a famous place; when you stand there the next part of the story is told and you are paid. Finishing a story pays a big reward. The 📖 box shows your chapter and can lead you there
 // (the same walking directions as G). Progress is kept in the browser and with your account.
 // Depends on vitals.js, the landmarks of each city (by id) and the globals of game.js (LANDMARKS, city, player, startDirections, Narrator).
@@ -7,33 +9,33 @@
 const Story = (() => {
   const KEY = "rome-story";
   const STORIES = {
-    rome: { name: "The Lost Scroll", end: 300, ch: [
-      ["forum", "A scribe in the Forum is in tears: a scroll that could change a senator's fate has vanished from his satchel. 'A herald took it to the Rostra,' he says. 'Find out why.'", 40],
-      ["rostra", "At the Rostra the herald shrugs. 'A senator in a purple-edged toga snatched it. He went into the Curia.' Follow him.", 50],
-      ["curia", "In the Curia Julia a clerk whispers that the senator was afraid of what the scroll said, and passed it to the Vestals to be locked away. Go to the Temple of Vesta.", 60],
-      ["vesta", "The Vestals keep their secrets. But one gives you a hint: 'It was not safe here. A priest carried it to the greatest temple of all, on the Capitoline hill.'", 80],
-      ["capitolium", "At the Temple of Jupiter you find the scroll beneath the altar. It names the real thief of the senator's gold. Take it to the one place where Rome decides such things: the Colosseum.", 150],
+    rome: { name: "The Birth of Rome", end: 300, ch: [
+      ["vesta", "Romans said their city began with a refugee. When Troy burned, the hero Aeneas fled with his father, his son and the household gods, and Vesta's sacred fire came with him. In the Temple of Vesta, priestesses kept that flame alive for over a thousand years.", 40],
+      ["palatine", "One of those priestesses, Rhea Silvia, was said to have borne twin sons of the war god Mars. Thrown into the Tiber, the babies Romulus and Remus were nursed by a she-wolf. On the Palatine Hill, the legend says, Romulus founded Rome in 753 BC.", 50],
+      ["forum", "Romulus welcomed outcasts, but his city had few women, so his men carried off daughters of the neighbouring Sabines. Years later the women ran between the two armies fighting in the Forum valley and begged them to make peace. The Romans and the Sabines became one people.", 60],
+      ["castor", "Rome became a republic. In a great battle at Lake Regillus, two tall young riders on white horses led the Roman charge. Afterwards they watered their horses at the spring in the Forum and vanished: the divine twins Castor and Pollux. Their temple stands beside that spring.", 80],
+      ["capitolium", "Later, Gauls crept up the Capitoline Hill by night. The sacred geese of Juno cackled and woke the soldier Manlius, and the attack failed. So the Romans said their city lived because the gods watched over it. You have followed their legends from Troy to the Capitol.", 150],
     ] },
-    delhi: { name: "The Emperor's Jewel", end: 300, ch: [
-      ["d-lahori", "At the Lahori Gate the guards are in uproar: the emperor's favourite jewel has gone from the Red Fort. A guard saw a veiled figure heading to the Chhatta Chowk bazaar.", 40],
-      ["d-chhatta", "Among the jewellers of Chhatta Chowk, an old merchant remembers a stranger who asked for the Diwan-i-Aam, 'where the emperor hears his people'.", 50],
-      ["d-diwanaam", "The pillared hall is empty, but a servant has found a torn scrap of silk caught on the throne alcove, with a note: 'The Diwan-i-Khas, the hall of private audience'.", 60],
-      ["d-diwankhas", "Under the ceiling painted in gold you find the veiled figure's trail: a dropped glove marked with the mark of the Jama Masjid's builders. The thief hides in the great mosque.", 80],
-      ["d-jama", "On the steps of the Jama Masjid you find the jewel, left by a repentant young courtier who could not bear to sell it. You return it, and the emperor himself hears your name.", 150],
+    delhi: { name: "The Pandavas' City", end: 300, ch: [
+      ["d-lahori", "Old Delhi stands on the Yamuna, a river Hindus honour as a goddess, sister of Yama, god of death. Delhi's own tradition reaches back before the Mughals, to the Mahabharata and the lost city of Indraprastha, said to have stood on this river. Begin at the Lahori Gate.", 40],
+      ["d-chhatta", "In the epic, the Pandava brothers were given only a wild land, Khandavaprastha, thick with forest and snakes. Krishna and Arjuna helped the fire god Agni burn the forest, and on that ground rose the city of Indraprastha. Walk on to Chhatta Chowk.", 50],
+      ["d-diwanaam", "One creature escaped the fire: Maya, the great architect of the asuras. In thanks he built the Pandavas a splendid assembly hall, with floors that looked like water and pools that looked like floor. Their proud cousin Duryodhana fell into a pool, and was laughed at. Go to the Diwan-i-Aam, the hall where emperors met their people.", 60],
+      ["d-diwankhas", "Duryodhana never forgot. His uncle Shakuni challenged Yudhishthira, the eldest Pandava, to a game of dice and cheated. Yudhishthira lost his kingdom, his brothers and even his wife Draupadi, and when she was dragged into the hall the god Krishna saved her honour. Go to the Diwan-i-Khas, the hall of private audience.", 80],
+      ["d-jama", "The Pandavas spent twelve years in exile and a thirteenth in disguise, then won the great war at Kurukshetra. Many people say Delhi's old fort, the Purana Qila, stands on Indraprastha itself. Empires have risen and fallen on this river since, yet the old story is still told. Climb the steps of the Jama Masjid.", 150],
     ] },
-    cancun: { name: "The Serpent's Shadow", end: 300, ch: [
-      ["c-castillo", "At El Castillo a priest says that at the equinox the serpent of light still crawls down the stairs, but this year its shadow has stopped halfway. 'Something blocks the sun. Ask at the Great Ball Court.'", 40],
-      ["c-ballcourt", "A player at the Ball Court laughs: 'Look up. A loose stone on the temple wall casts the shadow.' But it was removed by someone: the astronomers at El Caracol borrowed it.", 50],
-      ["c-caracol", "At the Caracol the astronomers sheepishly admit they took a stone to measure Venus. 'It is at the Sacred Cenote, in the offering we made.'", 60],
-      ["c-cenote", "At the Sacred Cenote a diver's cord tugs; the stone sits at the bottom, wrapped with a jade bead. But the offering must be returned by water: 'Take the bead to the cleanest water, Cenote Azul.'", 80],
-      ["c-azul", "In Cenote Azul the water glows turquoise as you drop the jade bead. The serpent's shadow slips back down the great stair, and the whole city cheers your name.", 150],
+    cancun: { name: "The Hero Twins", end: 300, ch: [
+      ["c-castillo", "The Maya of Yucatán honoured Kukulcán, the Feathered Serpent, god of wind and learning. At the equinox the sun still draws a snake of light and shadow down the stairs of his temple. The Maya also told of two heroes, the Hero Twins. Begin at El Castillo.", 40],
+      ["c-ballcourt", "The Popol Vuh, a sacred Maya book, tells of Hunahpu and Xbalanque, brilliant ball players. Their noisy games disturbed the lords of the underworld, Xibalba, who had killed their father and uncle at the same game and now summoned the twins. Go to the Great Ball Court.", 50],
+      ["c-cenote", "The Maya believed the way to Xibalba led down into the earth: cenotes, the deep sinkholes, were doorways to it, and offerings were thrown in for Chaac, the rain god. The twins crossed rivers of blood and pus without wetting their feet. Go to the Sacred Cenote.", 60],
+      ["c-venus", "In Xibalba the lords set deadly trials: the dark house, the house of razors, the cold house, the house of jaguars, the house of fire and the house of bats. The twins outwitted them all and, after dying and being reborn, defeated the lords of death. Go to the Platform of Venus, where the Maya watched the planet.", 80],
+      ["c-caracol", "Their work done, the Hero Twins rose into the sky, one as the sun and one as the moon, the Popol Vuh says. At the Caracol observatory Maya astronomers followed the sun, the moon and Venus for centuries. You have followed the twins from the ball court to the stars.", 150],
     ] },
-    beijing: { name: "The Jade Seal", end: 300, ch: [
-      ["b-tiananmen", "At the Gate of Heavenly Peace the guards are whispering: the Emperor's jade seal, without which no edict is valid, has vanished from the palace. A young eunuch was seen hurrying toward the throne hall. Follow him to the Hall of Supreme Harmony.", 40],
-      ["b-harmony", "On the marble terrace an old sweeper leans on his broom. 'The boy ran past me, white as rice. He was heading up Jingshan hill, behind the palace. A strange place to run to.'", 50],
-      ["b-jingshan", "At the top of Coal Hill you find a dropped cap and a scrap of paper: 'I cannot let him use it.' The wind has blown a second scrap down toward the grey lanes. Look for the hutongs.", 60],
-      ["b-hutong", "In a courtyard house a woman admits the boy is her brother. 'He did not steal the seal. He hid it from the minister, who wanted to sign false edicts. Tomorrow at dawn the Emperor prays at the Temple of Heaven. My brother will be there.'", 80],
-      ["b-heaven", "At dawn, in front of the whole court, the young eunuch kneels and hands the seal to the Emperor's steward, and names the minister who plotted to forge the edicts. The minister is led away, and you are thanked in front of everyone.", 150],
+    beijing: { name: "Legends of Beijing", end: 300, ch: [
+      ["b-tiananmen", "A folk legend says Beijing was planned as the child god Nezha, with its gates as his head, arms and legs. The Emperor, the Son of Heaven, ruled from this gate by the Mandate of Heaven. Begin at Tiananmen, the Gate of Heavenly Peace.", 40],
+      ["b-harmony", "In the old tale Nezha, a boy of great power, killed the son of the Dragon King. To save his parents he gave his body back to them, and the immortal Taiyi made him a new one from lotus flowers. Dragons, the Emperor's symbol, coil round the Hall of Supreme Harmony. Go there.", 50],
+      ["b-bridge", "Another legend: the Weaver Girl, a goddess, loved a mortal cowherd. A heavenly queen drew a river of stars, the Milky Way, between them. Once a year, on the seventh night of the seventh month, magpies make a bridge so they can meet. Cross the Seventeen-Arch Bridge.", 60],
+      ["b-heaven", "Once, the stories say, there were ten suns. The archer Hou Yi shot nine and saved the world. His wife Chang'e swallowed his magic elixir and floated to the Moon, where a Jade Rabbit still pounds more. Emperors prayed to Heaven here. Walk to the Temple of Heaven.", 80],
+      ["b-wall", "The Great Wall has its own legend. A woman named Meng Jiangnu carried winter clothes to her husband, who had been forced to build the Wall. Finding he had died, she wept so bitterly that a part of the wall fell, and his bones were found. At Badaling you have heard Beijing's legends.", 150],
     ] },
   };
   let prog = { rome: 0, delhi: 0, cancun: 0, beijing: 0 };
