@@ -578,6 +578,7 @@ const Car = (() => {
   function flyOn() {
     if (!car || !driving || !car.M.fly || car.M.notPlane || !flyOnReady || travelBusy) return false;
     const to = NEXT_CITY[city];
+    if (Scholar.blockCity(to)) return false;
     travelBusy = true; $("#sleep").classList.add("on");
     setTimeout(() => {
       try {

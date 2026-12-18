@@ -80,7 +80,7 @@ function init() {
   Swap.bind();
   Emotes.bind(); Photo.bind();
   Leaders.bind();
-  Ventures.bind(); Guilds.bind(); Exchange.bind(); Events.bind(); Voyage.bind(); Achievements.bind(); Tutorial.bind(); Fishing.bind(); TreasureMaps.bind(); Story.bind(); Weekly.bind(); Daily.bind(); Tournament.bind(); Hall.bind(); Souvenirs.bind(); Journal.bind(); PlayerMarket.bind(); Furnish.bind(); Lives.bind(); Mystery.bind(); Seasons.bind(); { const bc = document.getElementById("btn-caravan"); if (bc) bc.addEventListener("click", () => Trade.openCaravan()); } Shopkeep.bind(); Instruments.bind(); Tour.bind(); PhotoMissions.bind(); Builds.bind(); MountHire.bind(); GuildCaravans.bind(); Dig.bind(); Stable.bind(); Workshops.bind(); Newspaper.bind(); Profile.bind(); Bulletin.bind();
+  Ventures.bind(); Guilds.bind(); Exchange.bind(); Events.bind(); Voyage.bind(); Achievements.bind(); Scholar.bind(); Tutorial.bind(); Fishing.bind(); TreasureMaps.bind(); Story.bind(); Weekly.bind(); Daily.bind(); Tournament.bind(); Hall.bind(); Souvenirs.bind(); Journal.bind(); PlayerMarket.bind(); Furnish.bind(); Lives.bind(); Mystery.bind(); Seasons.bind(); { const bc = document.getElementById("btn-caravan"); if (bc) bc.addEventListener("click", () => Trade.openCaravan()); } Shopkeep.bind(); Instruments.bind(); Tour.bind(); PhotoMissions.bind(); Builds.bind(); MountHire.bind(); GuildCaravans.bind(); Dig.bind(); Stable.bind(); Workshops.bind(); Newspaper.bind(); Profile.bind(); Bulletin.bind();
   $("#btn-report").addEventListener("click", () => Dialog.ask("Who do you want to report? Type their name exactly.", "").then((name) => { if (!name || !name.trim()) return; Dialog.ask("What did they do?", "").then((why) => { if (why && why.trim()) Online.navalSend({ t: "chat", text: `/report ${name.trim()} ${why.trim()}` }); else toast("Report stopped: say what they did."); }); }));
   Chat.bind();
   Social.bind();
@@ -1309,6 +1309,7 @@ function travel(to, lm, then) {
   if (Jail.active) { toast("You are in jail: wait out your sentence or bribe the guard."); return; }
   if (mode !== "walk" || panelOpen || sleepT > 0 || !started) { toast("Close what is open and stop the game first to travel"); return; }
   if (to === city || travelBusy) return;
+  if (Scholar.blockCity(to)) return;                      // a city opens when you have learned enough (scholar.js)
   travelBusy = true;
   Vitals.stopRest(); Nav.clear();
   const land = () => { try { arriveIn(to, lm); } catch (err) { console.error(err); toast("Could not travel"); } };

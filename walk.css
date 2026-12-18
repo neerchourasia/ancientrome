@@ -1175,3 +1175,16 @@ html:is(.view-explorer, .view-map, .view-status, .view-guide, .view-real):has(bo
 .proj-list a:hover { background: rgba(226,185,85,.18); }
 .proj-list b { display: block; }
 .proj-list span { display: block; font-size: .8rem; color: var(--muted); }
+
+/* Learning (scholar.js): shut games and cities show a lock; the Learning box shows the rank and the ladder */
+html body button.learn-lock { opacity: .55 !important; filter: grayscale(.6) !important; }
+html body button.learn-lock::after { content: " 🔒"; }
+#tv-cities .learn-need { display: block; margin-top: 2px; font: normal .78rem system-ui, sans-serif; color: #f0a090; }
+.sc-meter { height: 12px; margin: 4px 0 8px; border-radius: 8px; background: rgba(255,255,255,.12); overflow: hidden; border: 1px solid rgba(255,255,255,.25); }
+.sc-meter i { display: block; height: 100%; width: 0; border-radius: 8px; background: var(--grad); transition: width .5s ease; }
+.ach-list li.here { outline: 1.5px solid #5fe0b0; outline-offset: 2px; border-radius: 6px; }
+.ach-list li.got { opacity: 1; }
+.sc-tag { flex: none; font-size: .8rem; color: var(--muted); white-space: nowrap; }
+.sc-h { margin: 12px 0 4px; font-size: .95rem; }
+.sc-cities { list-style: none; margin: 0 0 8px; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 4px 14px; font-size: .88rem; }
+

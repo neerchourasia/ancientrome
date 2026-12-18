@@ -39,6 +39,7 @@ const Voyage = (() => {
     else { coins(-70); say("The bandits won the fight and took 70 denarii."); const gone = typeof Trade !== "undefined" ? Trade.caravanLoss(0.5) : 0; if (gone) say(`They also took ${gone} crate${gone === 1 ? "" : "s"} of your caravan's goods.`); }
   }
   async function road(to) {
+    if (Scholar.blockCity(to)) return;
     const from = typeof city !== "undefined" ? city : "";
     if (!ROAD[to] || !ROAD[from] || to === from) { toast("The Silk Road joins Beijing and Old Delhi."); return; }
     if (mode !== "walk" || sleepT > 0 || !started || travelBusy) { toast("Stop what you are doing first to set off."); return; }
@@ -71,6 +72,7 @@ const Voyage = (() => {
   }
 
   async function sail(to) {
+    if (Scholar.blockCity(to)) return;
     if (typeof city !== "undefined" && city === "beijing") { toast("Beijing is far from the sea: take the Silk Road to Delhi (🐪 in the Travel box), or use the Travel button (B)."); return; }
     if (!NAMES[to] || to === city) { toast("You are already there."); return; }
     if (Subway.underground) { toast("Come up from the metro first (U on the platform)."); return; }
