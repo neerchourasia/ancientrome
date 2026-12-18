@@ -303,7 +303,33 @@ const Festival = (() => {
     }
   }
 
+  // The festival gift: on every day of Saturnalia and of Diwali that you play (wherever you are in the game), a gift of denarii is paid once for that day: more on each later day of the festival,
+  // and the most on Diwali's main night. Kept in the browser (rome-fest-gift); not paid in the demo. ?feast=saturnalia (or diwali) pays it whatever the date, once a real day.
+  const GIFT_FEASTS = { saturnalia: [60, 20], diwali: [80, 25] };          // [first day, more for each later day]
+  const GIFT_KEY = "rome-fest-gift";
+  let giftCd = 5;
+  function giftDay(now = new Date()) {
+    const ymd = `${now.getFullYear()}-${now.getMonth() + 1}-${now.getDate()}`;
+    for (const k of Object.keys(GIFT_FEASTS)) if (forced === k || inWindow(FEASTS[k], now)) return { key: k, ymd };
+    return null;
+  }
+  function festivalGift(dt) {
+    giftCd -= dt; if (giftCd > 0) return; giftCd = 5;
+    if (typeof started === "undefined" || !started || typeof Character === "undefined" || !Character.exists || typeof mode === "undefined" || mode !== "walk") return;
+    if (typeof Account !== "undefined" && Account.demo) return;
+    const g = giftDay(); if (!g) return;
+    let done = {}; try { done = JSON.parse(localStorage.getItem(GIFT_KEY) || "{}") || {}; } catch (e) { done = {}; }
+    if (done[g.key] === g.ymd) return;
+    const f = FEASTS[g.key], d = dayOf(g.key), base = GIFT_FEASTS[g.key], coins = base[0] + base[1] * (Math.max(1, d.n) - 1) + (d.peak ? 100 : 0);
+    done[g.key] = g.ymd; try { localStorage.setItem(GIFT_KEY, JSON.stringify(done)); } catch (e) { /* ignore */ }
+    Vitals.coins += coins;
+    if (typeof Sfx !== "undefined") Sfx.play("coin");
+    toast(`${f.icon} ${f.name} gift${d.of > 1 ? `, day ${d.n} of ${d.of}` : ""}: +${coins} denarii! Come back tomorrow for another.`);
+    if (typeof Account !== "undefined" && Account.loggedIn) Account.saveNow(true);
+  }
+
   function update(dt) {
+    festivalGift(dt);
     if (!scene) return;
     const c = typeof city !== "undefined" ? city : "rome", key = find(c);
     if (key !== curKey) {
