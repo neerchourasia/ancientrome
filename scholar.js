@@ -1,21 +1,35 @@
 "use strict";
-// Learn to unlock: 🎓 Learning (under You in the menu). What you have learned is how many sights you have discovered (walk up to a landmark and read its story: each new
-// sight counts once, in any of the four cities). The more you know, the higher your rank, and each rank opens more: first some games, then Old Delhi, then the online games, then Cancún,
-// then Beijing, and so on. Things that are shut show a 🔒 and say what they need; nothing you already have is taken away (you can always leave a city you are in). Admin accounts
-// are never locked. The numbers are in RANKS below: change them there. Depends on the globals of game.js (discovered, ALL_LANDMARKS, toast, openPanel), vitals.js, audio.js, account.js.
-// This is checked in the page only (the game server does not know ranks), so it is a guide for players, not protection against someone who edits their own browser.
+// Learn to unlock: 🎓 Learning (under You in the menu). Your rank goes up as you LEARN, and each rank opens more: first some games, then Old Delhi, then the online games, then Cancún, then Beijing,
+// and so on. To reach a rank you have to do several things, not just one: discover sights (walk up to a landmark and read its story), do photo missions, dig up finds, solve mysteries, read the
+// chapters of the city stories and do errands for the citizens. A rank needs everything of its own AND of the ranks before it. Things that are shut show a 🔒 and say what is missing; nothing you
+// already have is taken away (a rank, once reached, is kept on this device, and you can always leave a city you are in). Admin accounts are never locked. The numbers are in RANKS below: change
+// them there. Depends on the globals of game.js (discovered, ALL_LANDMARKS, toast, openPanel), vitals.js, audio.js, account.js and (each only if it is there) photomissions.js, dig.js, mystery.js,
+// story.js and quests.js. This is checked in the page only (the game server does not know ranks), so it is a guide for players, not protection against someone who edits their own browser.
 
 const Scholar = (() => {
   const SEEN = "rome-scholar-rank";
-  // [name, icon, sights you need to have discovered, what it opens (shown in the list), prize in denarii]
+  const $s = (id) => document.getElementById(id);
+  const sum = (o) => Object.values(o || {}).reduce((a, b) => a + (Number(b) || 0), 0);
+  const sightList = () => ALL_LANDMARKS.filter((l) => !l.home && !l.game);
+
+  // The things to learn: what it is called, where to do it, how much you have done, and the most there is to do (a number asked for above the most is cut down to it).
+  const LESSONS = {
+    sights:  { label: "sights discovered", where: "walk up to a landmark and read its story", get: () => discovered.size, max: () => sightList().length },
+    photos:  { label: "photo missions done", where: "📸 Photo missions", get: () => (typeof PhotoMissions !== "undefined" ? PhotoMissions.done : 0), max: () => (typeof PhotoMissions !== "undefined" ? sightList().length : 0) },
+    dig:     { label: "finds dug up", where: "⛏ Archaeology dig", get: () => (typeof Dig !== "undefined" ? Object.keys(Dig.store.finds).filter((k) => !k.endsWith("@ner")).length : 0), max: () => (typeof Dig !== "undefined" ? Dig.ARTS.filter((a) => a.city !== "ner").length : 0) },
+    mystery: { label: "mystery cases solved", where: "🔎 Mystery", get: () => (typeof Mystery !== "undefined" ? Mystery.solved : 0), max: () => (typeof Mystery !== "undefined" ? Object.values(Mystery.CASES).reduce((a, l) => a + l.length, 0) : 0) },
+    chapters: { label: "story chapters read", where: "📖 Story", get: () => (typeof Story !== "undefined" ? sum(Story._prog()) : 0), max: () => (typeof Story !== "undefined" ? Object.values(Story.STORIES).reduce((a, s) => a + s.ch.length, 0) : 0) },
+    errands: { label: "errands done for citizens", where: "📜 Quests", get: () => (typeof Quests !== "undefined" ? Quests.total : 0), max: () => Infinity },
+  };
+  // [name, icon, what you must have done (see LESSONS), what it opens (shown in the list), prize in denarii]
   const RANKS = [
-    ["Visitor", "🧳", 0, "Rome, the shops and jobs, photo missions, the dig and the daily quest", 0],
-    ["Pupil", "✏️", 3, "Events (races and trials), instruments and the stable", 50],
-    ["Student", "📚", 8, "Old Delhi and its games, and challenging a friend to a race", 100],
-    ["Scholar", "🎓", 15, "The online games (duels, races, naval battles), challenging someone, watching matches and tournaments", 200],
-    ["Historian", "🏛", 25, "Cancún and Chichén Itzá", 300],
-    ["Professor", "🧑‍🏫", 40, "Beijing", 500],
-    ["Sage", "🦉", 55, "You know it all: everything is open. More will come as the game grows", 1000],
+    ["Visitor", "🧳", {}, "Rome, the shops and jobs, photo missions, the dig and the daily quest", 0],
+    ["Pupil", "✏️", { sights: 3, photos: 1, errands: 1 }, "Events (races and trials), instruments and the stable", 50],
+    ["Student", "📚", { sights: 8, photos: 3, dig: 2, errands: 3, chapters: 2 }, "Old Delhi and its games, and challenging a friend to a race", 100],
+    ["Scholar", "🎓", { sights: 15, photos: 6, dig: 4, mystery: 1, errands: 6, chapters: 4 }, "The online games (duels, races, naval battles), challenging someone, watching matches and tournaments", 200],
+    ["Historian", "🏛", { sights: 25, photos: 12, dig: 8, mystery: 3, errands: 12, chapters: 8 }, "Cancún and Chichén Itzá", 300],
+    ["Professor", "🧑‍🏫", { sights: 40, photos: 25, dig: 14, mystery: 6, errands: 20, chapters: 14 }, "Beijing", 500],
+    ["Sage", "🦉", { sights: 55, photos: 40, dig: 20, mystery: 9, errands: 30, chapters: 20 }, "You know it all: everything is open. More will come as the game grows", 1000],
   ];
   // what each rank number (index in RANKS) must be reached to use a menu button, or to go to a city
   const BUTTONS = {
@@ -25,21 +39,26 @@ const Scholar = (() => {
   };
   const CITIES = { rome: 0, delhi: 2, cancun: 4, beijing: 5 };
   const CITY_NAME = { rome: "Rome", delhi: "Old Delhi", cancun: "Cancún and Chichén Itzá", beijing: "Beijing" };
-  const $s = (id) => document.getElementById(id);
 
-  const sights = () => ALL_LANDMARKS.filter((l) => !l.home && !l.game);
-  const total = () => sights().length;
-  const known = () => { try { return discovered.size; } catch (e) { return 0; } };
-  const need = (i) => Math.min(RANKS[i][2], Math.max(0, total()));      // (never more than there is to discover)
+  const safe = (f, d) => { try { const v = f(); return Number.isFinite(v) || v === Infinity ? v : d; } catch (e) { return d; } };
+  const want = (k, n) => Math.min(n, safe(LESSONS[k].max, 0));                 // (never more than there is to do)
+  // what rank i still asks for (its own list only): [{key, have, need}]
+  const unmet = (i) => Object.entries(RANKS[i][2]).map(([k, n]) => ({ k, have: safe(LESSONS[k].get, 0), need: want(k, n) })).filter((x) => x.have < x.need);
+  const rankNow = () => { let r = 0; for (let i = 1; i < RANKS.length; i++) { if (unmet(i).length) break; r = i; } return r; };
+  // the rank people already playing had before extra lessons existed: sights only
+  const rankBySights = () => { let r = 0; for (let i = 1; i < RANKS.length; i++) if (discovered.size >= want("sights", RANKS[i][2].sights || 0)) r = i; return r; };
   const free = () => { try { return !!(typeof Account !== "undefined" && Account.admin); } catch (e) { return false; } };
-  const rankOf = (n) => { let r = 0; for (let i = 0; i < RANKS.length; i++) if (n >= need(i)) r = i; return r; };
-  const rank = () => rankOf(known());
-  const has = (i) => free() || rank() >= i;
 
+  let seen = null;                                                               // the highest rank reached on this device: a rank is never taken away
+  try { const v = localStorage.getItem(SEEN); seen = v === null ? null : Number(v); } catch (e) { /* storage unavailable */ }
+  const rank = () => Math.max(rankNow(), Number.isFinite(seen) ? seen : 0);
+  const has = (i) => free() || rank() >= i;
   const cityOk = (c) => has(CITIES[c] || 0);
+
+  const items = (list) => list.map((x) => `${LESSONS[x.k].label} (${x.have}/${x.need})`).join(", ");
   function why(i, what) {
-    const n = need(i), more = Math.max(0, n - known());
-    return `🔒 ${what} opens at rank ${RANKS[i][0]} ${RANKS[i][1]}: discover ${more} more sight${more === 1 ? "" : "s"} (read the story of a landmark to learn it). 🎓 Learning shows how.`;
+    const nx = Math.min(RANKS.length - 1, rank() + 1), todo = unmet(nx);
+    return `🔒 ${what} opens at rank ${RANKS[i][0]} ${RANKS[i][1]}.${i === nx ? "" : ` First reach ${RANKS[nx][0]} ${RANKS[nx][1]}.`} Still to do for ${RANKS[nx][0]}: ${items(todo) || "nothing: it will show in a moment"}. 🎓 Learning shows how.`;
   }
   // true (and a message) if you may not go to this city yet
   function blockCity(c) {
@@ -57,7 +76,7 @@ const Scholar = (() => {
       const shut = !allOpen && r < i;
       b.classList.toggle("learn-lock", shut);
       if (!lockTitle.has(b)) lockTitle.set(b, b.title || "");
-      b.title = shut ? `Locked: reach rank ${RANKS[i][0]} (${need(i)} sights discovered). ${lockTitle.get(b)}` : lockTitle.get(b);
+      b.title = shut ? `Locked: reach rank ${RANKS[i][0]} (see 🎓 Learning). ${lockTitle.get(b)}` : lockTitle.get(b);
     }
     for (const b of document.querySelectorAll("#tv-cities button[data-city]")) {
       const i = CITIES[b.dataset.city] || 0, shut = !allOpen && r < i;
@@ -65,7 +84,7 @@ const Scholar = (() => {
       const sm = b.querySelector("small"); if (!sm) continue;
       let note = b.querySelector(".learn-need");
       if (shut && !note) { note = document.createElement("em"); note.className = "learn-need"; sm.after(note); }
-      if (note) { if (shut) note.textContent = `🔒 Rank ${RANKS[i][0]}: discover ${need(i)} sights (you have ${known()})`; else note.remove(); }
+      if (note) { if (shut) note.textContent = `🔒 Opens at rank ${RANKS[i][0]} ${RANKS[i][1]} (see 🎓 Learning)`; else note.remove(); }
     }
   }
   document.addEventListener("click", (e) => {
@@ -77,42 +96,49 @@ const Scholar = (() => {
   }, true);
 
   // ---- a new rank: a prize, a sound, and what it opens
-  let seen = null;
-  try { const v = localStorage.getItem(SEEN); seen = v === null ? null : Number(v); } catch (e) { /* storage unavailable */ }
+  const store = (r) => { seen = r; try { localStorage.setItem(SEEN, String(r)); } catch (e) { /* ignore */ } };
   function check() {
     if (typeof started === "undefined" || !started) return;
+    if (!Number.isFinite(seen)) store(rankBySights());                           // people already playing keep what they had (they are not given every prize at once)
     paint();
-    const r = rank();
-    if (seen === null || !Number.isFinite(seen)) { seen = r; try { localStorage.setItem(SEEN, String(r)); } catch (e) { /* ignore */ } return; }   // (people who were already playing are not given every prize at once)
+    const r = rankNow();
     if (r > seen) {
       let prize = 0;
       for (let i = seen + 1; i <= r; i++) prize += RANKS[i][4];
       const [name, icon, , opens] = RANKS[r];
-      seen = r; try { localStorage.setItem(SEEN, String(r)); } catch (e) { /* ignore */ }
+      store(r);
       if (prize) Vitals.coins += prize;
       Sfx.play("unlock");
       toast(`${icon} New rank: ${name}! Now open: ${opens}.${prize ? ` +${prize} denarii` : ""}`);
+      paint();
       if ($s("scholar").classList.contains("show")) render();
     }
   }
 
+  const tick = (x) => `${x.have >= x.need ? "✓" : "○"} ${LESSONS[x.k].label}: ${Math.min(x.have, x.need)} of ${x.need}`;
   function render() {
-    const n = known(), r = rank(), t = total();
+    const r = rank(), nx = r + 1 < RANKS.length ? r + 1 : -1;
     $s("sc-rank").textContent = `${RANKS[r][1]} ${RANKS[r][0]}`;
-    $s("sc-count").textContent = `${n} of ${t} sights discovered${free() ? " · admin: nothing is locked" : ""}`;
-    const nx = r + 1 < RANKS.length ? r + 1 : -1, bar = $s("sc-bar"), nxt = $s("sc-next");
-    if (nx < 0) { bar.style.width = "100%"; nxt.textContent = "You have reached the top rank. Keep exploring: there is always more to read."; }
+    $s("sc-count").textContent = free() ? "admin: nothing is locked" : `${discovered.size} of ${sightList().length} sights discovered`;
+    const bar = $s("sc-bar"), box = $s("sc-todo"); box.replaceChildren();
+    if (nx < 0) { bar.style.width = "100%"; $s("sc-next").textContent = "You have reached the top rank. Keep exploring: there is always more to learn."; }
     else {
-      const a = need(r), b = need(nx), p = b > a ? Math.max(0, Math.min(1, (n - a) / (b - a))) : 1;
-      bar.style.width = Math.round(p * 100) + "%";
-      nxt.textContent = `${b - n} more sight${b - n === 1 ? "" : "s"} to reach ${RANKS[nx][1]} ${RANKS[nx][0]}, which opens: ${RANKS[nx][3]}.`;
+      const all = Object.entries(RANKS[nx][2]).map(([k, n]) => ({ k, have: safe(LESSONS[k].get, 0), need: want(k, n) })).filter((x) => x.need > 0);
+      const frac = all.length ? all.reduce((a, x) => a + Math.min(1, x.have / x.need), 0) / all.length : 1;
+      bar.style.width = Math.round(frac * 100) + "%";
+      $s("sc-next").textContent = `To reach ${RANKS[nx][1]} ${RANKS[nx][0]}, which opens ${RANKS[nx][3]}, you need all of these:`;
+      for (const x of all) {
+        const li = document.createElement("li"), done = x.have >= x.need; li.className = done ? "got" : "";
+        li.textContent = tick(x); const sm = document.createElement("small"); sm.textContent = LESSONS[x.k].where; li.append(sm); box.append(li);
+      }
     }
     const ul = $s("sc-list"); ul.replaceChildren();
     RANKS.forEach((x, i) => {
       const li = document.createElement("li"), got = has(i);
       li.className = got ? "got" : "lock"; if (i === r) li.classList.add("here");
       const s = document.createElement("span"), b = document.createElement("strong"), sm = document.createElement("small");
-      b.textContent = `${x[1]} ${x[0]}`; sm.textContent = `${i === 0 ? "Where everyone starts" : `Discover ${need(i)} sights`} · ${x[3]}${x[4] ? ` · prize ${x[4]} denarii` : ""}`;
+      const need = Object.entries(x[2]).map(([k, n]) => [k, want(k, n)]).filter(([, n]) => n > 0).map(([k, n]) => `${LESSONS[k].label}: ${n}`).join(" · ");
+      b.textContent = `${x[1]} ${x[0]}`; sm.textContent = `${i === 0 ? "Where everyone starts" : need} · opens: ${x[3]}${x[4] ? ` · prize ${x[4]} denarii` : ""}`;
       s.append(b, sm); li.append(s);
       const tag = document.createElement("span"); tag.className = "sc-tag"; tag.textContent = i === r ? "You are here" : got ? "✓" : "🔒"; li.append(tag);
       ul.append(li);
@@ -121,7 +147,7 @@ const Scholar = (() => {
     const lists = { rome: ROME_LANDMARKS, delhi: DELHI_LANDMARKS, cancun: typeof CANCUN_LANDMARKS !== "undefined" ? CANCUN_LANDMARKS : [], beijing: typeof BEIJING_LANDMARKS !== "undefined" ? BEIJING_LANDMARKS : [] };
     for (const [c, arr] of Object.entries(lists)) {
       const own = arr.filter((l) => !l.home && !l.game), done = own.filter((l) => discovered.has(l.id)).length, li = document.createElement("li");
-      li.textContent = `${CITY_NAME[c]}: ${done} of ${own.length}${cityOk(c) ? "" : "  🔒"}`; per.append(li);
+      li.textContent = `${CITY_NAME[c]}: ${done} of ${own.length} sights${cityOk(c) ? "" : "  🔒"}`; per.append(li);
     }
   }
   const open = () => { check(); render(); openPanel("#scholar"); };
@@ -131,5 +157,5 @@ const Scholar = (() => {
     setInterval(check, 2500);
     setTimeout(paint, 1500);
   }
-  return { bind, open, check, rank, has, cityOk, blockCity, RANKS, get known() { return known(); }, get rankName() { return RANKS[rank()][0]; } };
+  return { bind, open, check, rank, has, cityOk, blockCity, RANKS, LESSONS, unmet, get rankName() { return RANKS[rank()][0]; } };
 })();
