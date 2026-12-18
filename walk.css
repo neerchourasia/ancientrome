@@ -1190,3 +1190,7 @@ html body button.learn-lock::after { content: " 🔒"; }
 
 .sc-todo li { display: block; }
 .sc-todo li.got { opacity: .6; }
+.st-pick { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+.st-pick button { padding: 5px 10px; font-size: .82rem; }
+.st-pick button.on { outline: 2px solid #fff; outline-offset: 1px; }
+
