@@ -1,4 +1,5 @@
 {
+  "buildCommand": "python3 tools/bundle.py || python tools/bundle.py || true",
   "headers": [
     {
       "source": "/(.*)",
@@ -9,6 +10,12 @@
         { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()" },
         { "key": "Cross-Origin-Opener-Policy", "value": "same-origin" },
         { "key": "Strict-Transport-Security", "value": "max-age=31536000" }
+      ]
+    },
+    {
+      "source": "/(bundle-.*\\.js)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
       ]
     },
     {
