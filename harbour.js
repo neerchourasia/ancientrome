@@ -95,11 +95,11 @@ const Harbour = (() => {
   }
 
   function sailOut() {
-    water.visible = false; spots.forEach((s) => { s.visible = true; });
+    water.visible = false; spots.forEach((s) => { s.visible = false; });
     sailing = true; cast = { phase: "idle", t: 0 }; pirateT = 80 + Math.random() * 40;
     Naval.startHarbour(Shipyard.selectedDef(), A, { update, bounty, sunk, left });
-    Narrator.say("You cast off. Fish the shoals, trade between the piers, and watch for pirates.", { interrupt: true });
-    toast("Harbour: F fishes (slow over the ripples) or trades (at a pier). Q, E and Space fire. Esc ties up.");
+    Narrator.say("You cast off. Trade between the piers, and watch for pirates.", { interrupt: true });
+    toast("Harbour: F trades at a pier. Q, E and Space fire. Esc ties up.");
     return true;
   }
 
@@ -121,26 +121,13 @@ const Harbour = (() => {
 
   function action() {
     if (!sailing || !me) return;
-    if (cast.phase === "bite") {                                    // the float dipped: reel in
-      const spot = cast.spot; cast = { phase: "idle", t: 0 };
-      const big = Math.random() < 0.15, n = 1 + (Math.random() < 0.3 ? 1 : 0);
-      hold.fish += n; placeSpot(spot); Sfx.play("coin");
-      say(big ? `A big one! ${n} fish. (${hold.fish} in the hold)` : `You land ${n} fish. (${hold.fish} in the hold)`); return;
-    }
-    if (cast.phase === "wait") { cast = { phase: "idle", t: 0 }; say("Too early: the fish got away."); return; }
     const pier = pierNear(me);
     if (pier) { trade(pier); return; }
-    const spot = spotNear(me);
-    if (spot) {
-      if (Math.abs(me.v) > 1.8) { say("Slow down to fish."); return; }
-      cast = { phase: "wait", t: 2 + Math.random() * 3.5, spot }; say("You cast your line... wait for the float to dip."); return;
-    }
-    say("Sail slowly onto a ring of ripples to fish, or up to a pier to trade.");
+    say("Sail up to a pier to trade.");
   }
 
   function trade(pier) {
     const lines = []; let earned = 0;
-    if (hold.fish) { const e = hold.fish * FISH_PRICE; earned += e; lines.push(`${hold.fish} fish for ${e}`); hold.fish = 0; }
     if (hold.item && pier.sell[hold.item]) { const e = hold.qty * pier.sell[hold.item]; earned += e; lines.push(`${hold.qty} ${hold.item} for ${e}`); hold = { ...hold, item: null, qty: 0 }; }
     Vitals.coins += earned;
     if (!hold.item) {                                                // load up for the other pier
@@ -164,11 +151,7 @@ const Harbour = (() => {
 
   function update(dt, m, pirates) {
     me = m;
-    for (const s of spots) { s.material.opacity = 0.55 + 0.25 * Math.sin(performance.now() / 400 + s.position.x); s.scale.setScalar(5 + Math.sin(performance.now() / 700 + s.position.z) * 0.7); }
-    if (cast.phase === "wait") {
-      if (!spotNear(m) || Math.abs(m.v) > 2.5) { cast = { phase: "idle", t: 0 }; say("You drifted off the shoal: the line goes slack."); }
-      else { cast.t -= dt; if (cast.t <= 0) { cast.phase = "bite"; cast.t = 1.3; say("A bite! Press F now!", 1400); Sfx.play("splash"); } }
-    } else if (cast.phase === "bite") { cast.t -= dt; if (cast.t <= 0) { cast = { phase: "idle", t: 0 }; say("The fish got away."); } }
+    for (const s of spots) s.visible = false;
     // pirates come for ships with something worth taking
     pirateT -= dt;
     if (pirateT <= 0) {
@@ -180,8 +163,8 @@ const Harbour = (() => {
     if (hintT <= 0) {
       hintT = 0.2;
       const pier = pierNear(m), spot = spotNear(m);
-      $h("nv-wave").textContent = `⚓ Portus harbour · Fish ${hold.fish} · Cargo ${hold.item ? `${hold.qty} ${hold.item}` : "none"} (hold: ${capacity(m)})`;
-      $h("nv-enemies").textContent = cast.phase === "bite" ? "A BITE! Press F!" : cast.phase === "wait" ? "Waiting for a bite..." : pier ? `F: trade at ${pier.name}` : spot ? "F: cast your line" : pirates ? `Pirates: ${pirates}` : "Sail onto the ripples to fish";
+      $h("nv-wave").textContent = `⚓ Portus harbour · Cargo ${hold.item ? `${hold.qty} ${hold.item}` : "none"} (hold: ${capacity(m)})`;
+      $h("nv-enemies").textContent = pier ? `F: trade at ${pier.name}` : pirates ? `Pirates: ${pirates}` : "Sail up to a pier to trade";
     }
   }
 

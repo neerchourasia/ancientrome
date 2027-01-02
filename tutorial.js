@@ -13,7 +13,7 @@ const Tutorial = (() => {
     ["Open the menu", "Press the ☰ button at the top right: everything in the game is in there.", () => !!doneFlags.menu],
     ["Ask for directions", "Press G (or the yellow Directions bar) and pick a place: a line leads you there.", () => !!doneFlags.dirs],
     ["Visit a famous place", "Walk to any landmark: its card appears at the bottom left.", () => typeof currentLm !== "undefined" && !!currentLm && !currentLm.home],
-    ["Earn some denarii", "Take a job (💼 Jobs), the daily gift, or a quest from a citizen with a yellow !.", () => Vitals.coins > coins0 || Vitals.coins >= 1000],   // (the demo stops at 1,000 denarii, so that counts)
+    ["Earn some denarii", "Take the daily gift, or a quest from a citizen with a yellow !.", () => Vitals.coins > coins0 || Vitals.coins >= 1000],   // (the demo stops at 1,000 denarii, so that counts)
   ];
   const save = (v) => { state = v; try { localStorage.setItem(KEY, v); } catch (e) { /* ignore */ } };
 

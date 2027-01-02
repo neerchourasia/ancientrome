@@ -133,10 +133,7 @@ const Trade = (() => {
     }
   }
   function open() {
-    if (ancient() && !canTrade()) {
-      toast(mode !== "walk" ? tr("Get out of your vehicle first: a caravan is loaded on foot.") : !nearDepot() ? tr("Go to the market of the city (within about 250 m) to load or sell your caravan.") : `${tr("Your caravan is in")} ${tr(CITY_NAMES[caravanAt] || caravanAt)}${tr(": sail it on from there, or go back to it.")}`);
-      return false;
-    }
+    if (ancient()) { toast("Caravans are closed."); return false; }
     if (!canTrade()) { const h = hint(); toast(h ? h.replace(/<[^>]+>/g, "") : era !== "modern" ? "Trading depots only work in the modern cities." : !Car.driving ? "Get in a vehicle first: goods travel in your vehicle." : !CAP[Car.current] ? "This vehicle cannot carry goods." : "Stop on the ground within about 250 m of the market to trade."); return false; }
     if (!el) build();
     openNow = true; el.classList.add("show"); render();
@@ -160,7 +157,7 @@ const Trade = (() => {
   }
   const carrying = () => used("caravan");
   return {
-    open, close, update, hint, lose, canTrade, caravanMoved, caravanLoss, carrying, openCaravan: () => { if (!ancient()) { toast("Caravans are for the ancient cities: in the modern ones, trade from a vehicle at the market (press E)."); return false; } return open(); },
+    open, close, update, hint, lose, canTrade, caravanMoved, caravanLoss, carrying, openCaravan: () => { toast("Caravans are closed."); return false; },
     get isOpen() { return openNow; },
     snapshot: () => ({ ...JSON.parse(JSON.stringify(hold)), _at: caravanAt }),
     restore(raw) { hold = sanitizeHold(raw); caravanAt = raw && typeof raw._at === "string" && CITY_NAMES[raw._at] ? raw._at : null; save(); },

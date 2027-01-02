@@ -134,7 +134,7 @@ const Market = (() => {
     // more permanent bonuses (the healer and trainer); each one multiplies a bonus the game already has
     wingedsandals: { type: "perk", name: "Winged sandals", price: 300, note: "You walk 10% faster." },
     tablets: { type: "perk", name: "Scholar's tablets", price: 350, note: "Every new sight you discover pays 50% more." },
-    ledger: { type: "perk", name: "Merchant's ledger", price: 450, note: "Jobs and deliveries pay 10% more." },
+    ledger: { type: "perk", name: "Merchant's ledger", price: 450, note: "Taxi fares and passenger flights pay 10% more." },
     luckpurse: { type: "perk", name: "Lucky purse", price: 400, note: "Prizes from the arena and the races are 15% bigger." },
     amulet: { type: "perk", name: "Healer's amulet", price: 500, note: "You heal 25% faster." },
     lining: { type: "perk", name: "Padded tunic", price: 450, note: "You take 10% less damage in the arena." },

@@ -11,8 +11,7 @@ const PetPerks = (() => {
   const TIPS = [
     "Press G for walking directions to any place.", "Citizens with a yellow ! have a quest for you.", "A sparkling citizen carries a rare treasure: trade with them.",
     "Finish the pyramid in Cancún with other players and everyone gets paid.", "Thieves cannot catch you if you sprint with Shift.", "Rent out houses to earn money every morning.",
-    "The exchange prices move all day: buy low, sell high.", "A storm grounds the planes, and floods the streets.", "Gold medals in the race events pay 300 denarii.",
-    "Guild members share a treasury and a chat.", "Take the metro and drive it yourself for a reward.", "Sleep in your bed at night: it passes the time safely.",
+    "A storm grounds the planes, and floods the streets.", "Take the metro and drive it yourself for a reward.", "Sleep in your bed at night: it passes the time safely.",
   ];
   let timer = 100 + Math.random() * 100, lastDay = 0;
   const mine = () => { try { return Market.snapshot().worn.find((id) => KINDS.includes(id)) || null; } catch (e) { return null; } };

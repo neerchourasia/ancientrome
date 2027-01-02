@@ -15,29 +15,25 @@ const Scholar = (() => {
   // The things to learn: what it is called, where to do it, how much you have done, and the most there is to do (a number asked for above the most is cut down to it).
   const LESSONS = {
     sights:  { label: "sights discovered", where: "walk up to a landmark and read its story", get: () => discovered.size, max: () => sightList().length },
-    photos:  { label: "photo missions done", where: "📸 Photo missions", get: () => (typeof PhotoMissions !== "undefined" ? PhotoMissions.done : 0), max: () => (typeof PhotoMissions !== "undefined" ? sightList().length : 0) },
-    dig:     { label: "finds dug up", where: "⛏ Archaeology dig", get: () => (typeof Dig !== "undefined" ? Object.keys(Dig.store.finds).length : 0), max: () => (typeof Dig !== "undefined" ? Dig.ARTS.length : 0) },
     mystery: { label: "mystery cases solved", where: "🔎 Mystery", get: () => (typeof Mystery !== "undefined" ? Mystery.solved : 0), max: () => (typeof Mystery !== "undefined" ? Object.values(Mystery.CASES).reduce((a, l) => a + l.length, 0) : 0) },
     chapters: { label: "story chapters read", where: "📖 Story", get: () => (typeof Story !== "undefined" ? sum(Story._prog()) : 0), max: () => (typeof Story !== "undefined" ? Object.values(Story.STORIES).reduce((a, s) => a + s.ch.length, 0) : 0) },
     errands: { label: "errands done for citizens", where: "📜 Quests", get: () => (typeof Quests !== "undefined" ? Quests.total : 0), max: () => Infinity },
   };
   // [name, icon, what you must have done (see LESSONS), what it opens (shown in the list), prize in denarii]
   const RANKS = [
-    ["Visitor", "🧳", {}, "Rome, the shops and jobs, photo missions, the dig and the daily quest", 0],
-    ["Pupil", "✏️", { sights: 3, photos: 1, errands: 1 }, "Events (races and trials), instruments, the stable, fishing, treasure maps, hiring mounts, the flyover and the workshop", 50],
-    ["Student", "📚", { sights: 8, photos: 3, dig: 2, errands: 3, chapters: 2 }, "Old Delhi and its games, challenging a friend to a race, the seasons collection, the share market, the trade caravans game, the player market, your stall, house parties and the cooking contest", 100],
-    ["Scholar", "🎓", { sights: 15, photos: 6, dig: 4, mystery: 1, errands: 6, chapters: 4 }, "The online games (duels, races, naval battles), challenging someone, watching matches and tournaments, the weekly contest, shoving and the Delhi games", 200],
-    ["Historian", "🏛", { sights: 25, photos: 12, dig: 8, mystery: 3, errands: 12, chapters: 8 }, "Cancún and Chichén Itzá, owning businesses, guilds (and their caravans and building projects)", 300],
-    ["Professor", "🧑‍🏫", { sights: 40, photos: 25, dig: 14, mystery: 6, errands: 20, chapters: 14 }, "Beijing and the car and plane space", 500],
-    ["Sage", "🦉", { sights: 55, photos: 40, dig: 20, mystery: 9, errands: 30, chapters: 20 }, "You know it all: everything is open. More will come as the game grows", 1000],
+    ["Visitor", "🧳", {}, "Rome, the shops and the daily gift", 0],
+    ["Pupil", "✏️", { sights: 3, errands: 1 }, "The stable, hiring mounts, the flyover and the workshop", 50],
+    ["Student", "📚", { sights: 8, errands: 3, chapters: 2 }, "Old Delhi and its games, challenging a friend to a race, the player market, your stall, house parties and the cooking contest", 100],
+    ["Scholar", "🎓", { sights: 15, mystery: 1, errands: 6, chapters: 4 }, "The online games (duels, races, naval battles), challenging someone, watching matches and tournaments, the weekly contest, shoving and the Delhi games", 200],
+    ["Historian", "🏛", { sights: 25, mystery: 3, errands: 12, chapters: 8 }, "Cancún and Chichén Itzá", 300],
+    ["Professor", "🧑‍🏫", { sights: 40, mystery: 6, errands: 20, chapters: 14 }, "Beijing", 500],
+    ["Sage", "🦉", { sights: 55, mystery: 9, errands: 30, chapters: 20 }, "You know it all: everything is open. More will come as the game grows", 1000],
   ];
   // what each rank number (index in RANKS) must be reached to use a menu button, or to go to a city
   const BUTTONS = {
-    "btn-events": 1, "btn-play": 1, "btn-stable": 1, "btn-fish": 1, "btn-tmap": 1, "btn-hire": 1, "btn-flyover": 1, "btn-work": 1,
-    "btn-chal-run": 2, "btn-seasons": 2, "btn-exchange": 2, "btn-caravan": 2, "btn-pmarket": 2, "btn-fstall": 2, "btn-fparty": 2, "btn-fcontest": 2,
+    "btn-stable": 1, "btn-hire": 1, "btn-flyover": 1, "btn-work": 1,
+    "btn-chal-run": 2, "btn-pmarket": 2, "btn-fstall": 2, "btn-fparty": 2, "btn-fcontest": 2,
     "btn-online": 3, "btn-chal": 3, "btn-watchm": 3, "btn-tourney": 3, "btn-weekly": 3, "btn-shove": 3, "btn-dgames": 3,
-    "btn-business": 4, "btn-guild": 4, "btn-caravans": 4, "btn-builds": 4,
-    "btn-nspace": 5,
   };
   const CITIES = { rome: 0, delhi: 2, cancun: 4, beijing: 5 };
   const CITY_NAME = { rome: "Rome", delhi: "Old Delhi", cancun: "Cancún and Chichén Itzá", beijing: "Beijing" };

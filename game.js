@@ -47,13 +47,12 @@ function init() {
   buildLandmarks(scene);
   Stalls.build(scene, Stalls.SITES.rome.x, Stalls.SITES.rome.z, "rome");
   Stalls.armoury(scene, ARENA.cx, ARENA.cz + 16.5);   // the armourer at the south edge of the arena
-  Jobs.build(scene);
   Robbery.init(scene);
   Festival.init(scene);
   Theatre.init(scene);
   Guards.build(scene);
   Tour.build(scene);
-  Builds.build(scene); PeriodBuildings.build(scene); MountHire.build(scene); Dig.build(scene); Workshops.build(scene);
+  PeriodBuildings.build(scene); MountHire.build(scene); Workshops.build(scene);
   Police.init(scene);
   Jail.bind();
   Harbour.build(scene);
@@ -80,7 +79,7 @@ function init() {
   Swap.bind();
   Emotes.bind(); Photo.bind();
   Leaders.bind();
-  Ventures.bind(); Guilds.bind(); Exchange.bind(); Events.bind(); Voyage.bind(); Achievements.bind(); Scholar.bind(); Tutorial.bind(); Fishing.bind(); TreasureMaps.bind(); Story.bind(); Weekly.bind(); Daily.bind(); Tournament.bind(); Hall.bind(); Souvenirs.bind(); Journal.bind(); PlayerMarket.bind(); Furnish.bind(); Lives.bind(); Mystery.bind(); Seasons.bind(); { const bc = document.getElementById("btn-caravan"); if (bc) bc.addEventListener("click", () => Trade.openCaravan()); } Shopkeep.bind(); Instruments.bind(); Tour.bind(); PhotoMissions.bind(); Builds.bind(); MountHire.bind(); GuildCaravans.bind(); Dig.bind(); Stable.bind(); Workshops.bind(); Newspaper.bind(); Profile.bind(); Bulletin.bind();
+  Voyage.bind(); Achievements.bind(); Scholar.bind(); Tutorial.bind(); Story.bind(); Weekly.bind(); Tournament.bind(); Hall.bind(); Souvenirs.bind(); Journal.bind(); PlayerMarket.bind(); Furnish.bind(); Lives.bind(); Mystery.bind(); Shopkeep.bind(); Tour.bind(); MountHire.bind(); Stable.bind(); Workshops.bind(); Newspaper.bind(); Profile.bind();
   $("#btn-report").addEventListener("click", () => Dialog.ask("Who do you want to report? Type their name exactly.", "").then((name) => { if (!name || !name.trim()) return; Dialog.ask("What did they do?", "").then((why) => { if (why && why.trim()) Online.navalSend({ t: "chat", text: `/report ${name.trim()} ${why.trim()}` }); else toast("Report stopped: say what they did."); }); }));
   Chat.bind();
   Social.bind();
@@ -205,12 +204,9 @@ function wireInput(canvas) {
       else if (k === "KeyF" && Online.atDock()) Online.playDragon();
       else if (k === "KeyF" && Online.atWushu()) Online.playWushu();
       else if (k === "KeyF" && Online.atXiangqi()) Online.playXiangqi();
-      else if (k === "KeyF" && Fishing.at()) Fishing.act();
-      else if (k === "KeyF" && TreasureMaps.at()) TreasureMaps.act();
       else if (k === "KeyF" && Quests.at()) Quests.open();
       else if (k === "KeyF" && city === "cancun" && Cancun.promptText() && Cancun.act()) { /* hired snorkel gear, or put your face in the water */ }
       else if (k === "KeyF" && Stalls.at(player.x, player.z, player.feet)) Stalls.open();
-      else if (k === "KeyF" && Jobs.at(player.x, player.z, player.feet)) Jobs.act();
       else if (k === "KeyF" && Garage.at(player.x, player.z, player.feet)) Garage.open();
       else if (k === "KeyF" && Dresser.at(player.x, player.z, player.feet)) Dresser.open();
       else if (k === "KeyF" && Cage.at(player.x, player.z, player.feet)) Cage.open();
@@ -218,7 +214,6 @@ function wireInput(canvas) {
       else if (k === "KeyF" && Harbour.at(player.x, player.z, player.feet)) Harbour.board();
       else if (k === "KeyF" && Furnish.at()) Furnish.act();
       else if (k === "KeyF" && Lives.at()) Lives.open();
-      else if (k === "KeyF" && Builds.at()) Builds.climbAct();
       else if (city === "rome" && era === "modern" && ["KeyF", "KeyL", "KeyU", "KeyN", "KeyR", "KeyV"].includes(k)) toast("Games only work in Ancient Rome. Press K to switch back.");
       else if (k === "KeyF" && city === "delhi") DGames.playHere();
       else if (k === "KeyF" && inArena(player.x, player.z)) Fight.start();
@@ -270,10 +265,8 @@ function wireInput(canvas) {
     if ($("#prompt").dataset.kind === "rest") { toggleRest(); return; }
     if ($("#prompt").dataset.kind === "car") { Car.enter(); return; }
     if ($("#prompt").dataset.kind === "dgame") { DGames.playHere(); return; }
-    if ($("#prompt").dataset.kind === "builds") { Builds.climbAct(); return; }
     if ($("#prompt").dataset.kind === "shop") { Shopkeep.act(); return; }
     if ($("#prompt").dataset.kind === "stall") { Stalls.open(); return; }
-    if ($("#prompt").dataset.kind === "job") { Jobs.act(); return; }
     if ($("#prompt").dataset.kind === "garage") { Garage.open(); return; }
     if ($("#prompt").dataset.kind === "dresser") { Dresser.open(); return; }
     if ($("#prompt").dataset.kind === "cage") { Cage.open(); return; }
@@ -288,8 +281,6 @@ function wireInput(canvas) {
     if ($("#prompt").dataset.kind === "dragon") { Online.playDragon(); return; }
     if ($("#prompt").dataset.kind === "wushu") { Online.playWushu(); return; }
     if ($("#prompt").dataset.kind === "xiangqi") { Online.playXiangqi(); return; }
-    if ($("#prompt").dataset.kind === "fish") { Fishing.act(); return; }
-    if ($("#prompt").dataset.kind === "dig") { TreasureMaps.act(); return; }
     if ($("#prompt").dataset.kind === "quest") { Quests.open(); return; }
     if ($("#prompt").dataset.kind === "furniture") { Furnish.act(); return; }
     if ($("#prompt").dataset.kind === "citizen") { Lives.open(); return; }
@@ -330,7 +321,6 @@ function wireInput(canvas) {
   $("#btn-dgames").addEventListener("click", () => DGames.open());
   Challenge.bind();
   Comeback.bind();
-  $("#btn-nspace").addEventListener("click", () => NercarSpace.toggle());
   $("#btn-projects").addEventListener("click", () => { if (mode !== "walk" || panelOpen) { toast("Close what is open and stop the game first"); return; } openPanel("#projects"); });
   for (const b of document.querySelectorAll(".dclose")) b.addEventListener("click", closePanels);
   $("#btn-city").addEventListener("click", openTravel);
@@ -340,7 +330,6 @@ function wireInput(canvas) {
   $("#btn-places").addEventListener("click", togglePlaces);
   $("#btn-dirs").addEventListener("click", toggleDirections);
   $("#btn-sound").addEventListener("click", toggleSound);
-  $("#btn-jobs").addEventListener("click", () => Jobs.openList());
   $("#btn-shove").addEventListener("click", () => { if (mode === "walk" && !panelOpen) shove(); else toast("Shoving works while you are walking about"); });
   // the menu of buttons: closed until you want it (☰ Menu); a dot on it says a gift or a friend's message is waiting
   {
@@ -1204,7 +1193,6 @@ function applyEra() {
   if (Beijing.built) Beijing.setEra(modern);
   Car.onEra(modern); // cars and rickshaws only exist today, carts and elephants only in the ancient cities
   Crowd.setVisible(!modern);
-  Jobs.setEra(modern);
   Guards.setEra(modern, skin);
   const [oldName, newName] = ERA_NAMES[city];
   $("#era-badge").textContent = modern ? newName : oldName;
@@ -1231,7 +1219,6 @@ function periodLabels() {
 }
 
 function toggleEra() {
-  if (NercarSpace.active) { toast("Leave car and plane space first (press its button in the menu)."); return; }
   if (Subway.underground) { toast("Come up from the metro first (U on the platform)."); return; }
   if (mode !== "walk") { toast("Leave the game first to switch eras"); return; }
   setPeriod(periodNow() === "ancient" ? "mid" : periodNow() === "mid" ? "modern" : "ancient");
@@ -1261,7 +1248,6 @@ let travelBusy = false;
 const mapCache = {};
 // The Travel button (or B): a list of the cities, and you choose where to go.
 function openTravel() {
-  if (NercarSpace.active) { toast("Leave car and plane space first (press its button in the menu)."); return; }
   if (Jail.active) { toast("You are in jail: wait out your sentence or bribe the guard."); return; }
   if ($("#travel").classList.contains("show")) { closePanels(); return; }
   if (mode !== "walk" || panelOpen || sleepT > 0 || !started) { toast("Close what is open and stop the game first to travel"); return; }
@@ -1371,8 +1357,7 @@ function updatePrompt() {
     else if (inCircusStands(player.x, player.z)) text = "Press V to watch a chariot race";
     if (!text && city === "delhi") { const v = Delhi.venueAt(player.x, player.z, player.feet); if (v) { text = v.text; p.dataset.kind = "dgame"; } }
     if (!text) { const sp = Shopkeep.prompt(); if (sp) { text = sp; p.dataset.kind = "shop"; } }
-    if (!text) { const st = Stalls.at(player.x, player.z, player.feet); if (st) { text = st.id === "board" ? "F: read the job board" : `F: shop at the ${st.name}`; p.dataset.kind = "stall"; } }
-    if (!text) { const jp = Jobs.at(player.x, player.z, player.feet); if (jp) { text = jp.text; p.dataset.kind = "job"; } }
+    if (!text) { const st = Stalls.at(player.x, player.z, player.feet); if (st) { text = `F: shop at the ${st.name}`; p.dataset.kind = "stall"; } }
     if (!text) { const rb = Robbery.at(player.x, player.z, player.feet); if (rb) { text = `F: break into ${rb.name}'s house and rob it`; p.dataset.kind = "rob"; } }
     if (!text && Dresser.at(player.x, player.z, player.feet)) { text = "F: open your dresser (see what you can wear)"; p.dataset.kind = "dresser"; }
     if (!text && mode === "walk") { const sp = shovablePlayer().peer; if (sp) { text = `R: shove ${sp.name}`; p.dataset.kind = "shove"; } }
@@ -1386,15 +1371,12 @@ function updatePrompt() {
     if (!text) { const mt = Subway.promptAt(); if (mt) { text = mt; p.dataset.kind = "metro"; } }
     if (!text) { const et = Estate.promptText(); if (et) { text = et; p.dataset.kind = "estate"; } }
     if (!text) { const rt = Relics.promptText(); if (rt) { text = rt; p.dataset.kind = "relic"; } }
-    if (!text) { const dt2 = TreasureMaps.promptText(); if (dt2) { text = dt2; p.dataset.kind = "dig"; } }
-    if (!text) { const ft = Fishing.promptText(); if (ft) { text = ft; p.dataset.kind = "fish"; } }
     if (!text) { const qt = Quests.promptText(); if (qt) { text = qt; p.dataset.kind = "quest"; } }
     if (!text && Garage.at(player.x, player.z, player.feet)) { text = "F: open your garage"; p.dataset.kind = "garage"; }
     if (!text && Car.nearby()) { text = `Press X to ${Car.verb} your ${Car.MODELS[Car.current].name.toLowerCase()}`; p.dataset.kind = "car"; }
     if (!text) { const rt = Ride.promptText(); if (rt) { text = rt; p.dataset.kind = "ride"; } }
     if (!text) { const ft = Furnish.promptText(); if (ft) { text = ft; p.dataset.kind = "furniture"; } }
     if (!text) { const lt = Lives.promptText(); if (lt) { text = lt; p.dataset.kind = "citizen"; } }
-    if (!text) { const bt = Builds.promptText(); if (bt) { text = bt; p.dataset.kind = "builds"; } }
     if (!text && Vitals.needsRest(stables)) { text = "Press Z to rest and heal"; p.dataset.kind = "rest"; }
     else if (text.includes("Press Z")) p.dataset.kind = "rest";
   }
@@ -1852,7 +1834,7 @@ function tick(dt) {
   updateTime(dt);
   updateDeath(dt);
   Weather.update(dt);
-  Tax.update(dt); Speech.update(dt); Stalls.update(dt); Jail.update(dt); Guards.update(dt); Police.update(dt); Treasure.update(dt); Journey.update(dt); Subway.update(dt); Estate.update(dt); Relics.update(dt); Quests.update(dt); Lives.update(dt); Ventures.update(dt); Events.update(dt); Thieves.update(dt); PetPerks.update(dt); Fishing.update(dt); TreasureMaps.update(); Story.update(); Mystery.update(); Seasons.update(dt); FestHunt.update(dt); Fares.update(dt); Trade.update(dt); Disease.update(dt); Jobs.update(dt); Garage.update(dt); Robbery.update(dt); Festival.update(dt);
+  Tax.update(dt); Speech.update(dt); Stalls.update(dt); Jail.update(dt); Guards.update(dt); Police.update(dt); Treasure.update(dt); Journey.update(dt); Subway.update(dt); Estate.update(dt); Relics.update(dt); Quests.update(dt); Lives.update(dt); Thieves.update(dt); PetPerks.update(dt); Story.update(); Mystery.update(); FestHunt.update(dt); Fares.update(dt); Trade.update(dt); Disease.update(dt); Garage.update(dt); Robbery.update(dt); Festival.update(dt);
   // condition: passive recovery, resting, and the HUD
   Vitals.update(dt, { mode, seated: Shopkeep.seated || Furnish.seated, regenMul: Disease.regenMul * Character.mod("regen"), atStables: inCircusArea(player.x, player.z), restBoost: (Furnish.inside() ? Furnish.comfort() : 1) * (city === "delhi" ? (Delhi.inPlot(player.x, player.z) ? Market.houseRest() : 1) : city === "cancun" ? (Cancun.inHome(player.x, player.z) ? Market.houseRest() : 1) : city === "beijing" ? (Beijing.inHome(player.x, player.z) ? Market.houseRest() : 1) : Home.restBoost(player.x, player.z)) }) === "refreshed" && toast("You feel refreshed");
   if (mode !== "walk") Vitals.stopRest();
@@ -1919,7 +1901,7 @@ function tick(dt) {
   Shopkeep.update(dt);
   Challenge.update(dt);
   Comeback.update(dt);
-  Tour.update(dt); Builds.update(dt); PeriodBuildings.update(dt); MountHire.update(dt); Dig.update(dt); Workshops.update(dt);
+  Tour.update(dt); PeriodBuildings.update(dt); MountHire.update(dt); Workshops.update(dt);
   Crowd.update(dt, clock);
   renderer.render(scene, camera);
 

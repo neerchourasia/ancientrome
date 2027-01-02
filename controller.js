@@ -202,7 +202,7 @@ const Controller = (() => {
       const n = discovered.size;
       if (seenLandmarks !== null && n > seenLandmarks) tell("L");
       seenLandmarks = n;
-      const s = Jobs.snapshot().shifts;
+      const s = typeof Jobs !== "undefined" ? Jobs.snapshot().shifts : 0;
       if (shifts !== null && s > shifts) tell("J");
       shifts = s;
       const dead = deathT > 0;

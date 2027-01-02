@@ -26,12 +26,12 @@
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=613">
   <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=613">
   <link rel="apple-touch-icon" href="apple-touch-icon.png?v=613">
-  <link rel="manifest" href="manifest.webmanifest?v=614">
+  <link rel="manifest" href="manifest.webmanifest?v=616">
   <meta name="theme-color" content="#1c1610">
-  <script src="options.js?v=614"></script>
-  <script src="border.js?v=614"></script>
-  <script src="arrange.js?v=614"></script>
-  <link rel="stylesheet" href="walk.css?v=614">
+  <script src="options.js?v=616"></script>
+  <script src="border.js?v=616"></script>
+  <script src="arrange.js?v=616"></script>
+  <link rel="stylesheet" href="walk.css?v=616">
 </head>
 <body>
   <canvas id="view"></canvas>
@@ -50,7 +50,7 @@
     </div>
     <button type="button" id="fatal-reload">Reload</button>
   </div>
-  <script src="boot.js?v=614"></script>
+  <script src="boot.js?v=616"></script>
 
   <div id="hud">
     <div class="top-left">
@@ -89,20 +89,13 @@
         </div>
         <div class="mgroup"><button type="button" class="mh" aria-expanded="false">Money and work</button>
 <div class="mpop">
-          <button id="btn-jobs" type="button">💼 Jobs</button>
-          <button id="btn-business" type="button" title="Buy businesses and a museum that pay you every morning">🏢 Business</button>
-          <button id="btn-exchange" type="button" title="Buy and sell shares in eight companies whose prices move all day">📈 Exchange</button>
-          <button id="btn-seasons" type="button" title="Six specimens hide in each season of each city: find them all for a reward">🍂 Seasons</button>
           <button id="btn-mystery" type="button" title="A whodunit in each city: find three clues at famous places, then accuse the right suspect">🔎 Mystery</button>
           <button id="btn-story" type="button" title="The story of this city, told in five chapters">📖 Story</button>
-          <button id="btn-tmap" type="button" title="Buy a treasure map (100 denarii) and dig for a chest">🗺 Treasure map</button>
-          <button id="btn-fish" type="button" title="Your catch: cook it, eat it or sell it at a fishing spot">🎣 Fishing</button>
           <button id="btn-tax" type="button">💰 Tax</button>
           <button id="btn-quest" type="button" title="See your quest, or give it up">📜 Quest</button>
           <button id="btn-relics" type="button" title="The rare treasures you have traded for">💎 Treasure</button>
           <button id="btn-pmarket" type="button" title="Sell goods and things you own to other players, at a price or by auction">🏷️ Player market</button>
           <button id="btn-words" type="button" title="The Latin words you have met in ancient Rome, with Latin names switched on">📖 Latin words</button>
-          <button id="btn-caravan" type="button" title="Ancient cities: buy goods at the market and sail them to another city to sell them dearer">🐪 Caravan</button>
           <button id="btn-souv" type="button" title="The keepsakes you have found in each city: sixteen, one for sights you discover">🏺 Souvenirs</button>
           <button id="btn-gift" type="button">🎁 Daily gift</button>
         </div>
@@ -111,14 +104,8 @@
 <div class="mpop">
           <button id="btn-work" type="button" title="Make things as a blacksmith, potter or weaver at the workshop stand and sell them">🔨 Workshop</button>
           <button id="btn-stable" type="button" title="Buy, train and breed racehorses for the Circus">🐴 Stable</button>
-          <button id="btn-dig" type="button" title="Dig up buried finds at the dig sites of each city with a brush and a trowel">⛏ Archaeology dig</button>
-          <button id="btn-album" type="button" title="Photograph each sight at the right time of day and fill your album">📸 Photo missions</button>
-          <button id="btn-play" type="button" title="Play a trumpet, a sitar, a guzheng and twenty-two more instruments, or play a rhythm game">🎼 Play an instrument</button>
-          <button id="btn-events" type="button" title="Timed street races, air races and metro trials with medals">🏁 Events</button>
-          <button id="btn-nspace" type="button" title="A huge field of grass with things to fly round: drive and fly your cars and planes, or rent one">🚀 Car and plane space</button>
           <button id="btn-chal-run" type="button" title="Pick a sight, race to it, and send your time to a friend to beat">🏁 Challenge a friend</button>
           <button id="btn-leaders" type="button" title="The richest players and the biggest collections">🏆 Leaderboard</button>
-          <button id="btn-daily" type="button" title="Today's small goal, with a prize that grows for every day in a row">📜 Daily quest</button>
           <button id="btn-weekly" type="button" title="This week's theme, the scores and the prizes">🥇 Weekly cup</button>
           <button id="btn-hall" type="button" title="Tournament winners, weekly cup podiums and the best players in every game">🏛️ Hall of fame</button>
           <button id="btn-tourney" type="button" title="Sign up for a bracket tournament in xiangqi, kushti, kite fights, pok-ta-pok or dragon boats, or open one">🏟️ Tournaments</button>
@@ -137,11 +124,7 @@
 <div class="mpop">
           <button id="btn-chat" type="button">💬 Chat <kbd>Enter</kbd></button>
           <button id="btn-friends" type="button">👥 Friends</button>
-          <button id="btn-bulletin" type="button" title="Read the notices pinned in this city, or pin one of your own">📌 Bulletin board</button>
-          <button id="btn-caravans" type="button" title="The guild leader sends caravans of trade goods between the cities, paid from the treasury">🐪 Guild caravans</button>
           <button id="btn-news" type="button" title="The newspaper of this city: the headlines of the day and what happened in the world">📰 Town crier</button>
-          <button id="btn-builds" type="button" title="Guilds pay for fountains, lighthouses and aqueducts that everyone can see">🏗 Guild builds</button>
-          <button id="btn-guild" type="button" title="Found a guild or join one: a chat and a treasury shared with your friends">🛡 Guild</button>
           <button id="btn-emotes" type="button" title="Wave, dance, bow, cheer, clap or laugh">😀 Emotes</button>
           <button id="btn-photo" type="button" title="Hide the screen furniture and take a picture">📷 Photo</button>
           <button id="btn-report" type="button" title="Tell the admins about a player who is breaking the rules">🚩 Report a player</button>
@@ -502,14 +485,6 @@
   </div>
   <div id="heist-hud" aria-live="polite"></div>
 
-  <div id="joblist" class="dpanel" role="dialog" aria-label="All jobs">
-    <div class="box wide">
-      <header><h2>💼 All the jobs</h2><button type="button" class="dclose" aria-label="Close">×</button></header>
-      <p id="jl-info" class="dnote small"></p>
-      <div id="jl-groups"></div>
-    </div>
-  </div>
-
   <div id="lantern" class="dpanel" role="dialog" aria-label="Make a lantern">
     <div class="box">
       <header><h2 id="ln-title">🪔 Make a lantern</h2><button type="button" class="dclose" aria-label="Close">×</button></header>
@@ -581,26 +556,6 @@
       <p class="dnote small">You can only travel while you are walking about. Each city keeps its own house and its own weather.</p>
     </div>
   </div>
-
-  <div id="jobboard" class="dpanel" role="dialog" aria-label="Job board">
-    <div class="box">
-      <header><h2 id="jb-title">📋 The job board</h2><button type="button" class="dclose" aria-label="Close">×</button></header>
-      <p id="jb-info" class="dnote small"></p>
-      <ul id="jb-list" class="dlist"></ul>
-    </div>
-  </div>
-  <div id="courier-hud" aria-live="polite"></div>
-
-  <div id="job" class="dpanel" role="dialog" aria-label="Work in the hypogeum">
-    <div class="box">
-      <header><h2 id="job-title">Work</h2><button type="button" class="dclose" aria-label="Close">×</button></header>
-      <p id="job-text" class="dnote"></p>
-      <div id="job-area"></div>
-      <p id="job-info" class="dnote small"></p>
-      <div class="dbtns" id="job-btns"></div>
-    </div>
-  </div>
-
   <div id="tax" class="dpanel" role="dialog" aria-label="Tax">
     <div class="box">
       <header><h2>💰 The tax collector</h2><button type="button" class="dclose" aria-label="Close">×</button></header>
@@ -723,18 +678,7 @@
   </div>
 
   <div id="photo-flash" aria-hidden="true"></div>
-  <div id="photo-bar" hidden><div id="photo-looks" role="group" aria-label="Look"><button type="button" data-look="none">Normal</button><button type="button" data-look="sepia">Sepia</button><button type="button" data-look="bw">B&amp;W</button><button type="button" data-look="vivid">Vivid</button><button type="button" data-look="card">Postcard</button></div><button id="photo-take" type="button">📷 Take photo</button><button id="photo-snap" type="button" title="Take a picture for a photo mission (nothing is saved as a file)">🎯 Mission shot</button><button id="photo-share" type="button" hidden>📤 Share</button><button id="photo-exit" type="button">Exit</button><span>Turn and zoom as usual · C changes the view · Enter takes a photo · Esc to exit</span><span id="photo-mission"></span></div>
-
-  <div id="ventures" class="dpanel" role="dialog" aria-label="Business">
-    <div class="box wide">
-      <header><h2>🏢 Business</h2><button type="button" class="dclose" aria-label="Close">×</button></header>
-      <p class="dnote">Buy a business and bots run it for you: it pays its profit every game morning. Hire more bots to earn more.</p>
-      <ul id="bz-list" class="mk-items"></ul>
-      <h3>Museum</h3>
-      <div id="bz-museum"></div>
-      <p id="bz-total" class="dnote small"></p>
-    </div>
-  </div>
+  <div id="photo-bar" hidden><div id="photo-looks" role="group" aria-label="Look"><button type="button" data-look="none">Normal</button><button type="button" data-look="sepia">Sepia</button><button type="button" data-look="bw">B&amp;W</button><button type="button" data-look="vivid">Vivid</button><button type="button" data-look="card">Postcard</button></div><button id="photo-take" type="button">📷 Take photo</button><button id="photo-share" type="button" hidden>📤 Share</button><button id="photo-exit" type="button">Exit</button><span>Turn and zoom as usual · C changes the view · Enter takes a photo · Esc to exit</span></div>
 
   <div id="leaders" class="dpanel" role="dialog" aria-label="Leaderboard">
     <div class="box wide">
@@ -774,28 +718,11 @@
     </div>
   </div>
 
-  <div id="bulletin" class="dpanel" role="dialog" aria-label="Bulletin board">
-    <div class="box wide">
-      <header><h2 id="bb-title">📌 Bulletin board</h2><button type="button" class="dclose" aria-label="Close">×</button></header>
-      <ul id="bb-list" class="bb-list"></ul>
-      <form id="bb-form" class="gd-row" hidden><input id="bb-text" type="text" maxlength="120" placeholder="Pin a notice (120 letters)" autocomplete="off"><button type="submit">Pin it</button></form>
-      <p id="bb-login" class="dnote" hidden>Log in to your account to pin a notice.</p>
-      <p class="dnote small">Every city has its own board. A notice stays for a week, you can pin one every ten minutes, and you can take your own down. Be kind: notices are read by everyone.</p>
-    </div>
-  </div>
-
   <div id="weekly" class="dpanel" role="dialog" aria-label="Weekly cup">
     <div class="box wide">
       <header><h2>🥇 Weekly cup</h2><button type="button" class="dclose" aria-label="Close">×</button></header>
       <div id="wk-body"></div>
       <p class="dnote small">A new theme begins every Monday (UTC). You need an account to score. Games against practice bots do not count, and meeting the same people again and again stops counting after a few matches.</p>
-    </div>
-  </div>
-
-  <div id="daily" class="dpanel" role="dialog" aria-label="Daily quest">
-    <div class="box wide">
-      <header><h2>📜 Daily quest</h2><button type="button" class="dclose" aria-label="Close">×</button></header>
-      <div id="dq-body"></div>
     </div>
   </div>
 
@@ -813,15 +740,6 @@
     </div>
   </div>
 
-  <div id="fish" class="dpanel" role="dialog" aria-label="Fishing">
-    <div class="box wide">
-      <header><h2>🎣 Fishing</h2><button type="button" class="dclose" aria-label="Close">×</button></header>
-      <p id="fish-head" class="dnote"></p>
-      <ul id="fish-list" class="gd-list"></ul>
-      <p class="dnote small">Fishing spots (a post with a sign by the water): the quay at Portus in Rome, the Yamuna bank in Delhi, and the beach and Cenote Azul in Cancún. Press F to cast, and F again when the float dips. Cook fish at the camp fire there to heal, or sell it (cooked sells for more).</p>
-    </div>
-  </div>
-
   <div id="scholar" class="dpanel" role="dialog" aria-label="Learning">
     <div class="box wide">
       <header><h2>🎓 Learning</h2><button type="button" class="dclose" aria-label="Close">×</button></header>
@@ -833,7 +751,7 @@
       <ul id="sc-list" class="ach-list"></ul>
       <h3 class="sc-h">Sights learned, city by city</h3>
       <ul id="sc-cities" class="sc-cities"></ul>
-      <p class="dnote small">To rise you have to do a bit of everything: read the stories of sights, photograph them, dig up finds, solve mysteries, read the chapters of the city stories and do errands for the citizens. Each rank needs everything of its own and of the ranks before it. Nothing you already have is ever taken away.</p>
+      <p class="dnote small">To rise you have to do a bit of everything: read the stories of sights, solve mysteries, read the chapters of the city stories and do errands for the citizens. Each rank needs everything of its own and of the ranks before it. Nothing you already have is ever taken away.</p>
     </div>
   </div>
 
@@ -846,26 +764,6 @@
     </div>
   </div>
 
-  <div id="events" class="dpanel" role="dialog" aria-label="Race events">
-    <div class="box wide">
-      <header><h2>🏁 Race events</h2><button type="button" class="dclose" aria-label="Close">×</button></header>
-      <p class="dnote">Press Start (on foot), get into a vehicle, then drive or fly through the six gates (the tall beams) as fast as you can. A medal pays the first time you win it. The fastest players of each course are shown (players with an account).</p>
-      <div id="ev-list"></div>
-      <p class="dnote small">Street race: any road vehicle. Air race: any aircraft, flying through each beam about 45 m up. Metro trial: drive the train yourself end to end (modern city with a metro). Getting out ends the run.</p>
-    </div>
-  </div>
-
-  <div id="exchange" class="dpanel" role="dialog" aria-label="Exchange">
-    <div class="box wide">
-      <header><h2>📈 Exchange</h2><button type="button" class="dclose" aria-label="Close">×</button></header>
-      <p id="ex-total" class="dnote"></p>
-      <div id="ex-body"></div>
-      <h3>News</h3>
-      <ul id="ex-news" class="gd-list"></ul>
-      <p class="dnote small">Prices are set by the game server and move every 20 seconds; each trade costs 1%. Shares are kept in your browser and with your account, so they are only as safe as the rest of your game. This is a game: the prices are not real.</p>
-    </div>
-  </div>
-
   <div id="challenge" class="dpanel" role="dialog" aria-label="Challenge someone">
     <div class="box">
       <header><h2>🎯 Challenge someone</h2><button type="button" class="dclose" aria-label="Close">×</button></header>
@@ -874,36 +772,6 @@
       <select id="ch-game"><option value="duel">⚔ Ranked duel in the arena</option><option value="brawl">🥊 Arena brawl</option><option value="derby">🛞 Chariot derby</option><option value="kushti">🤼 Kushti wrestling</option><option value="kites">🪁 Kite fight</option><option value="ball">⚽ Pok-ta-pok ball game</option><option value="dragon">🐉 Dragon boat race</option><option value="wushu">🥋 Wushu duel</option><option value="xiangqi">♟ Xiangqi (Chinese chess)</option></select>
       <ul id="ch-list" class="gd-list"></ul>
       <button id="ch-refresh" type="button">Refresh</button>
-    </div>
-  </div>
-
-  <div id="guild" class="dpanel" role="dialog" aria-label="Guild">
-    <div class="box wide">
-      <header><h2>🛡 Guild</h2><button type="button" class="dclose" aria-label="Close">×</button></header>
-      <div id="gd-none">
-        <button id="gd-back" type="button" hidden>← My guilds</button>
-        <h3>Found a guild · 500 denarii</h3>
-        <div class="gd-row"><input id="gd-name" type="text" maxlength="18" placeholder="Guild name" autocomplete="off"><input id="gd-tag" type="text" maxlength="4" placeholder="TAG" autocomplete="off"><button id="gd-make" type="button">Found</button></div>
-        <h3>Or join one</h3>
-        <ul id="gd-list" class="gd-list"></ul>
-      </div>
-      <div id="gd-has" hidden>
-        <div id="gd-switch" class="gd-row" hidden></div>
-        <h3 id="gd-title"></h3>
-        <p id="gd-money" class="dnote"></p>
-        <p id="gd-week" class="dnote"></p>
-        <div id="gd-look" class="gd-row" hidden><button id="gd-colour" type="button">🎨 Banner colour</button><button id="gd-emblem" type="button">⚜ Emblem</button></div>
-        <p id="gd-motd" class="gd-motd" hidden></p>
-        <button id="gd-setmotd" type="button" hidden>Set the message of the day</button>
-        <ul id="gd-members" class="gd-list"></ul>
-        <p id="gd-chest-n" class="dnote"></p>
-        <ul id="gd-chest" class="gd-list"></ul>
-        <div class="gd-row"><select id="gd-gsel"></select><button id="gd-gput" type="button">Put in the chest (up to 5)</button></div>
-        <ul id="gd-chat" class="gd-chat"></ul>
-        <form id="gd-say-form" class="gd-row"><input id="gd-say" type="text" maxlength="120" placeholder="Say something to your guild" autocomplete="off"><button type="submit">Send</button></form>
-        <div class="gd-row"><button id="gd-dep" type="button">Put denarii in the treasury</button><button id="gd-leave" type="button">Leave guild</button></div>
-      </div>
-      <p class="dnote small">Players with an account. The leader can pay members from the treasury (3,000 an hour at most) or send someone away. Guilds are saved by the game server, so they survive its restarts.</p>
     </div>
   </div>
 
@@ -929,10 +797,6 @@
     </div>
   </div>
 
-  <div id="quest-hud" hidden></div>
-  <div id="event-hud" hidden></div>
-  <div id="tmap-hud" hidden></div>
-
   <div id="relic" class="dpanel" role="dialog" aria-label="A sparkling citizen">
     <div class="box">
       <header><h2 id="rl-name">Treasure</h2><button type="button" class="dclose" aria-label="Close">×</button></header>
@@ -953,13 +817,6 @@
     <div class="box wide">
       <header><h2>🏷️ Player market</h2><button type="button" class="dclose" aria-label="Close">×</button></header>
       <div id="pm-body"></div>
-    </div>
-  </div>
-
-  <div id="seasons" class="dpanel" role="dialog" aria-label="Seasonal collections">
-    <div class="box wide">
-      <header><h2>🍂 Seasonal collections</h2><button type="button" class="dclose" aria-label="Close">×</button></header>
-      <div id="se-body"></div>
     </div>
   </div>
 
@@ -991,31 +848,10 @@
     </div>
   </div>
 
-  <div id="buildspanel" class="dpanel" role="dialog" aria-label="Guild builds">
-    <div class="box wide">
-      <header><h2>🏗 Guild builds</h2><button type="button" class="dclose" aria-label="Close">×</button></header>
-      <div id="builds-body"></div>
-    </div>
-  </div>
-
-  <div id="photopanel" class="dpanel" role="dialog" aria-label="Photo missions">
-    <div class="box wide">
-      <header><h2>📸 Photo missions</h2><button type="button" class="dclose" aria-label="Close">×</button></header>
-      <div id="photo-body"></div>
-    </div>
-  </div>
-
   <div id="tourpanel" class="dpanel" role="dialog" aria-label="Tour guide">
     <div class="box wide">
       <header><h2>🧭 Tour guide</h2><button type="button" class="dclose" aria-label="Close">×</button></header>
       <div id="tour-body"></div>
-    </div>
-  </div>
-
-  <div id="caravanpanel" class="dpanel" role="dialog" aria-label="Guild caravans">
-    <div class="box wide">
-      <header><h2>🐪 Guild caravans</h2><button type="button" class="dclose" aria-label="Close">×</button></header>
-      <div id="caravan-body"></div>
     </div>
   </div>
 
@@ -1040,24 +876,10 @@
     </div>
   </div>
 
-  <div id="digpanel" class="dpanel" role="dialog" aria-label="Archaeology dig">
-    <div class="box wide">
-      <header><h2>⛏ Archaeology dig</h2><button type="button" class="dclose" aria-label="Close">×</button></header>
-      <div id="dig-body"></div>
-    </div>
-  </div>
-
   <div id="hirepanel" class="dpanel" role="dialog" aria-label="Mount hire">
     <div class="box">
       <header><h2>🐎 Mount hire</h2><button type="button" class="dclose" aria-label="Close">×</button></header>
       <div id="hire-body"></div>
-    </div>
-  </div>
-
-  <div id="instruments" class="dpanel" role="dialog" aria-label="Instruments">
-    <div class="box wide">
-      <header><h2>🎼 Instruments</h2><button type="button" class="dclose" aria-label="Close">×</button></header>
-      <div id="ins-body"></div>
     </div>
   </div>
 
@@ -1103,9 +925,7 @@
   <div id="ride-hud" hidden></div>
   <div id="ctl-hud" hidden></div>
 
-  <div id="chal-hud" hidden></div>
-  <div id="ns-hud" hidden><button id="ns-rent" type="button">🚗 Rent a car</button><button id="ns-rentplane" type="button">✈️ Rent a plane</button><button id="ns-rentjet" type="button">🛩️ Rent a jet</button><button id="ns-rentheli" type="button">🚁 Rent a helicopter</button><button id="ns-rentballoon" type="button">🎈 Rent a balloon</button><button id="ns-own" type="button">🚗 Get out yours</button></div>
-  <div id="chal-pick" class="dpanel" role="dialog" aria-label="Challenge a friend">
+  <div id="chal-hud" hidden></div>  <div id="chal-pick" class="dpanel" role="dialog" aria-label="Challenge a friend">
     <div class="box">
       <header><h2>🏁 Challenge a friend</h2><button type="button" class="dclose" aria-label="Close">×</button></header>
       <p class="dnote">Pick a sight. Your clock starts now, from where you stand. When you get there you can send your time to a friend to beat.</p>
@@ -1146,13 +966,12 @@
       <section class="in-hero">
         <p class="eyebrow">Free to play · No real money, ever</p>
         <h1>Walk through history,<br>one street at a time.</h1>
-        <p class="lead">Time Machine is a free 3D game set in Rome in 128 AD, with Mughal Delhi, Maya Chichén Itzá and Ming Beijing to explore too, each also as it is today. Climb the Colosseum, race a chariot, paddle a dragon boat, take a job and earn denarii, a pretend coin that is never real money.</p>
+        <p class="lead">Time Machine is a free 3D game set in Rome in 128 AD, with Mughal Delhi, Maya Chichén Itzá and Ming Beijing to explore too, each also as it is today. Climb the Colosseum, race a chariot, paddle a dragon boat, and earn denarii, a pretend coin that is never real money.</p>
         <button id="start" type="button">Enter Rome</button>
         <p id="chal-intro" class="chal-intro" hidden></p>
         <div class="in-news" id="news">
           <h2>✨ What is new</h2>
           <ul>
-            <li><b>🚀 Car and plane space:</b> a 100 km field of grass to fly in. Rent a car, a plane, a jet, a helicopter or a balloon.</li>
             <li><b>🏁 Challenge links and 🎁 invites:</b> race a friend to a sight, and earn denarii when friends join.</li>
             <li><b>🕯 Saturnalia, 17 to 23 December:</b> lanterns in Rome, cheaper food, better pay.</li>
             <li><b>🎁 Festival gifts:</b> play on any day of Saturnalia or Diwali and a gift of denarii is paid, new every day.</li>
@@ -1172,10 +991,10 @@
           <li><b>Pick a class.</b> Gladiator, Charioteer, Venator, Merchant and more, each with its own strengths and a weakness, and your own look.</li>
           <li><b>Fight and race.</b> Gladiator fights in the arena, chariot races in the Circus Maximus, dragon boats on Kunming Lake and naval battles with ships you design yourself.</li>
           <li><b>Play real people (PvP).</b> Duels, challenges to anyone online, 2 v 2 team fights, six-player arena brawls, chariot derbies, races and naval battles, plus kushti, kite fights, pok-ta-pok, dragon boat races, wushu duels and xiangqi in the cities they come from, with a rank that rises and falls as you win and lose.</li>
-          <li><b>Earn denarii.</b> Deliver parcels, drive a taxi, fly passengers, trade goods between cities, go fishing, dig for treasure, play the stock exchange, and find gold coins lying around each day.</li>
+          <li><b>Earn denarii.</b> Drive a taxi, fly passengers, trade goods between cities, and find gold coins lying around each day.</li>
           <li><b>Collect everything.</b> Carts, cars, boats, airliners, jets, helicopters, airships and hot-air balloons, plus outfits, pets and a house you can upgrade in every city.</li>
           <li><b>Festivals.</b> Throw flowers at other players during Floralia and Holi.</li>
-          <li><b>Friends and guilds.</b> Add friends, chat, send them denarii, join a guild, build a pyramid in Cancún together, and see them flying past in the sky.</li>
+          <li><b>Friends.</b> Add friends, chat, send them denarii, build a pyramid in Cancún together, and see them flying past in the sky.</li>
           <li><b>Days, nights and weather.</b> Sunrise, storms and stars, and a bed to sleep in when it gets late.</li>
           <li><b>Saved to your account.</b> Pick up your game on any computer.</li>
         </ul>
@@ -1186,7 +1005,7 @@
         <div class="in-grid">
           <div><div class="in-icon sm">🏛</div><h4>Explore and learn</h4><p>Stand beneath the Pantheon's dome, walk the Via Sacra and read the history behind every landmark. Switch between ancient and modern Rome, Delhi, Cancún and Beijing.</p></div>
           <div><div class="in-icon sm">⚔️</div><h4>Fight real people (PvP)</h4><p>Duel a real person, brawl in a six-player free-for-all, team up 2 v 2, ram rivals in a chariot derby, paddle a dragon boat, play xiangqi, race and fight naval battles, with a rank that rises and falls as you win and lose.</p></div>
-          <div><div class="in-icon sm">🤝</div><h4>Play together</h4><p>See other players walking around, add friends, join a guild, chat, send gifts and team up against bots, or build a pyramid with your friends.</p></div>
+          <div><div class="in-icon sm">🤝</div><h4>Play together</h4><p>See other players walking around, add friends, chat, send gifts and team up against bots, or build a pyramid with your friends.</p></div>
         </div>
       </section>
 
@@ -1194,131 +1013,115 @@
     </main>
   </div>
 
-  <script src="vendor/three.min.js?v=614"></script>
-  <script src="landmarks.js?v=614"></script>
-  <script src="cancun-data.js?v=614"></script>
-  <script src="beijing-data.js?v=614"></script>
-  <script src="delhi-data.js?v=614"></script>
-  <script src="config.js?v=614"></script>
-  <script src="character.js?v=614"></script>
-  <script src="physics.js?v=614"></script>
-  <script src="vitals.js?v=614"></script>
-  <script src="payroll.js?v=614"></script>
-  <script src="narrator.js?v=614"></script>
-  <script src="audio.js?v=614"></script>
-  <script src="music.js?v=614"></script>
-  <script src="world.js?v=614"></script>
-  <script src="city.js?v=614"></script>
-  <script src="weather.js?v=614"></script>
-  <script src="modern.js?v=614"></script>
-  <script src="delhi.js?v=614"></script>
-  <script src="cancun.js?v=614"></script>
-  <script src="beijing.js?v=614"></script>
-  <script src="delhi-games.js?v=614"></script>
-  <script src="doors.js?v=614"></script>
-  <script src="interiors.js?v=614"></script>
-  <script src="home.js?v=614"></script>
-  <script src="spectators.js?v=614"></script>
-  <script src="fight.js?v=614"></script>
-  <script src="nav.js?v=614"></script>
-  <script src="show.js?v=614"></script>
-  <script src="shipyard.js?v=614"></script>
-  <script src="naval.js?v=614"></script>
-  <script src="theatre.js?v=614"></script>
-  <script src="watch.js?v=614"></script>
-  <script src="race.js?v=614"></script>
-  <script src="account.js?v=614"></script>
-  <script src="pvpgames.js?v=614"></script>
-  <script src="localgames.js?v=614"></script>
-  <script src="online.js?v=614"></script>
-  <script src="journey.js?v=614"></script>
-  <script src="subway.js?v=614"></script>
-  <script src="ride.js?v=614"></script>
-  <script src="chute.js?v=614"></script>
-  <script src="flyover.js?v=614"></script>
-  <script src="estate.js?v=614"></script>
-  <script src="relics.js?v=614"></script>
-  <script src="souvenirs.js?v=614"></script>
-  <script src="shopkeep.js?v=614"></script>
-  <script src="journal.js?v=614"></script>
-  <script src="playermarket.js?v=614"></script>
-  <script src="furnish.js?v=614"></script>
-  <script src="lives.js?v=614"></script>
-  <script src="mystery.js?v=614"></script>
-  <script src="seasons.js?v=614"></script>
-  <script src="nercarspace.js?v=614"></script>
-  <script src="comeback.js?v=614"></script>
-  <script src="challenge.js?v=614"></script>
-  <script src="perf.js?v=614"></script>
-  <script src="instruments.js?v=614"></script>
-  <script src="tourguide.js?v=614"></script>
-  <script src="photomissions.js?v=614"></script>
-  <script src="builds.js?v=614"></script>
-  <script src="mounthire.js?v=614"></script>
-  <script src="guildcaravans.js?v=614"></script>
-  <script src="dig.js?v=614"></script>
-  <script src="stable.js?v=614"></script>
-  <script src="workshops.js?v=614"></script>
-  <script src="newspaper.js?v=614"></script>
-  <script src="quests.js?v=614"></script>
-  <script src="swap.js?v=614"></script>
-  <script src="leaders.js?v=614"></script>
-  <script src="ventures.js?v=614"></script>
-  <script src="emotes.js?v=614"></script>
-  <script src="guilds.js?v=614"></script>
-  <script src="exchange.js?v=614"></script>
-  <script src="events.js?v=614"></script>
-  <script src="voyage.js?v=614"></script>
-  <script src="thieves.js?v=614"></script>
-  <script src="scholar.js?v=614"></script>
-  <script src="achievements.js?v=614"></script>
-  <script src="tutorial.js?v=614"></script>
-  <script src="petperks.js?v=614"></script>
-  <script src="fishing.js?v=614"></script>
-  <script src="maps.js?v=614"></script>
-  <script src="story.js?v=614"></script>
-  <script src="weekly.js?v=614"></script>
-  <script src="tournament.js?v=614"></script>
-  <script src="hall.js?v=614"></script>
-  <script src="daily.js?v=614"></script>
-  <script src="latin.js?v=614"></script>
-  <script src="i18n.js?v=614"></script>
-  <script src="i18n-stories.js?v=614"></script>
-  <script src="profile.js?v=614"></script>
-  <script src="bulletin.js?v=614"></script>
-  <script src="travelclip.js?v=614"></script>
-  <script src="festhunt.js?v=614"></script>
-  <script src="dialog.js?v=614"></script>
-  <script src="controller.js?v=614"></script>
-  <script src="gamepad.js?v=614"></script>
-  <script src="chat.js?v=614"></script>
-  <script src="social.js?v=614"></script>
-  <script src="gifts.js?v=614"></script>
-  <script src="tax.js?v=614"></script>
-  <script src="pets.js?v=614"></script>
-  <script src="cage.js?v=614"></script>
-  <script src="treasure.js?v=614"></script>
-  <script src="fares.js?v=614"></script>
-  <script src="trade.js?v=614"></script>
-  <script src="period.js?v=614"></script>
-  <script src="periodbuildings.js?v=614"></script>
-  <script src="aircraftgfx.js?v=614"></script>
-  <script src="aircraft.js?v=614"></script>
-  <script src="car.js?v=614"></script>
-  <script src="market.js?v=614"></script>
-  <script src="garage.js?v=614"></script>
-  <script src="dresser.js?v=614"></script>
-  <script src="festival.js?v=614"></script>
-  <script src="harbour.js?v=614"></script>
-  <script src="disease.js?v=614"></script>
-  <script src="jail.js?v=614"></script>
-  <script src="guards.js?v=614"></script>
-  <script src="police.js?v=614"></script>
-  <script src="weapons.js?v=614"></script>
-  <script src="stalls.js?v=614"></script>
-  <script src="robbery.js?v=614"></script>
-  <script src="jobs.js?v=614"></script>
-  <script src="game.js?v=614"></script>
-  <script src="swreg.js?v=614"></script>
+  <script src="vendor/three.min.js?v=616"></script>
+  <script src="landmarks.js?v=616"></script>
+  <script src="cancun-data.js?v=616"></script>
+  <script src="beijing-data.js?v=616"></script>
+  <script src="delhi-data.js?v=616"></script>
+  <script src="config.js?v=616"></script>
+  <script src="character.js?v=616"></script>
+  <script src="physics.js?v=616"></script>
+  <script src="vitals.js?v=616"></script>
+  <script src="payroll.js?v=616"></script>
+  <script src="narrator.js?v=616"></script>
+  <script src="audio.js?v=616"></script>
+  <script src="music.js?v=616"></script>
+  <script src="world.js?v=616"></script>
+  <script src="city.js?v=616"></script>
+  <script src="weather.js?v=616"></script>
+  <script src="modern.js?v=616"></script>
+  <script src="delhi.js?v=616"></script>
+  <script src="cancun.js?v=616"></script>
+  <script src="beijing.js?v=616"></script>
+  <script src="delhi-games.js?v=616"></script>
+  <script src="doors.js?v=616"></script>
+  <script src="interiors.js?v=616"></script>
+  <script src="home.js?v=616"></script>
+  <script src="spectators.js?v=616"></script>
+  <script src="fight.js?v=616"></script>
+  <script src="nav.js?v=616"></script>
+  <script src="show.js?v=616"></script>
+  <script src="shipyard.js?v=616"></script>
+  <script src="naval.js?v=616"></script>
+  <script src="theatre.js?v=616"></script>
+  <script src="watch.js?v=616"></script>
+  <script src="race.js?v=616"></script>
+  <script src="account.js?v=616"></script>
+  <script src="pvpgames.js?v=616"></script>
+  <script src="localgames.js?v=616"></script>
+  <script src="online.js?v=616"></script>
+  <script src="journey.js?v=616"></script>
+  <script src="subway.js?v=616"></script>
+  <script src="ride.js?v=616"></script>
+  <script src="chute.js?v=616"></script>
+  <script src="flyover.js?v=616"></script>
+  <script src="estate.js?v=616"></script>
+  <script src="relics.js?v=616"></script>
+  <script src="souvenirs.js?v=616"></script>
+  <script src="shopkeep.js?v=616"></script>
+  <script src="journal.js?v=616"></script>
+  <script src="playermarket.js?v=616"></script>
+  <script src="furnish.js?v=616"></script>
+  <script src="lives.js?v=616"></script>
+  <script src="mystery.js?v=616"></script>
+  <script src="comeback.js?v=616"></script>
+  <script src="challenge.js?v=616"></script>
+  <script src="perf.js?v=616"></script>
+  <script src="tourguide.js?v=616"></script>
+  <script src="mounthire.js?v=616"></script>
+  <script src="stable.js?v=616"></script>
+  <script src="workshops.js?v=616"></script>
+  <script src="newspaper.js?v=616"></script>
+  <script src="quests.js?v=616"></script>
+  <script src="swap.js?v=616"></script>
+  <script src="leaders.js?v=616"></script>
+  <script src="emotes.js?v=616"></script>
+  <script src="voyage.js?v=616"></script>
+  <script src="thieves.js?v=616"></script>
+  <script src="scholar.js?v=616"></script>
+  <script src="achievements.js?v=616"></script>
+  <script src="tutorial.js?v=616"></script>
+  <script src="petperks.js?v=616"></script>
+  <script src="story.js?v=616"></script>
+  <script src="weekly.js?v=616"></script>
+  <script src="tournament.js?v=616"></script>
+  <script src="hall.js?v=616"></script>
+  <script src="latin.js?v=616"></script>
+  <script src="i18n.js?v=616"></script>
+  <script src="i18n-stories.js?v=616"></script>
+  <script src="profile.js?v=616"></script>
+  <script src="travelclip.js?v=616"></script>
+  <script src="festhunt.js?v=616"></script>
+  <script src="dialog.js?v=616"></script>
+  <script src="controller.js?v=616"></script>
+  <script src="gamepad.js?v=616"></script>
+  <script src="chat.js?v=616"></script>
+  <script src="social.js?v=616"></script>
+  <script src="gifts.js?v=616"></script>
+  <script src="tax.js?v=616"></script>
+  <script src="pets.js?v=616"></script>
+  <script src="cage.js?v=616"></script>
+  <script src="treasure.js?v=616"></script>
+  <script src="fares.js?v=616"></script>
+  <script src="trade.js?v=616"></script>
+  <script src="period.js?v=616"></script>
+  <script src="periodbuildings.js?v=616"></script>
+  <script src="aircraftgfx.js?v=616"></script>
+  <script src="aircraft.js?v=616"></script>
+  <script src="car.js?v=616"></script>
+  <script src="market.js?v=616"></script>
+  <script src="garage.js?v=616"></script>
+  <script src="dresser.js?v=616"></script>
+  <script src="festival.js?v=616"></script>
+  <script src="harbour.js?v=616"></script>
+  <script src="disease.js?v=616"></script>
+  <script src="jail.js?v=616"></script>
+  <script src="guards.js?v=616"></script>
+  <script src="police.js?v=616"></script>
+  <script src="weapons.js?v=616"></script>
+  <script src="stalls.js?v=616"></script>
+  <script src="robbery.js?v=616"></script>
+  <script src="game.js?v=616"></script>
+  <script src="swreg.js?v=616"></script>
 </body>
 </html>

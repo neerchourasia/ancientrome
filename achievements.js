@@ -6,7 +6,6 @@
 const Achievements = (() => {
   const KEY = "rome-ach";
   // [id, icon, name, what to do, title worn when earned (or ""), reward in denarii, test]
-  const medals = (m) => { try { return Object.values(Events.snapshot()).filter((v) => v.medal === m).length; } catch (e) { return 0; } };
   const LIST = [
     ["day7", "📅", "A week in", "Play until day 7.", "", 20, () => Time.day >= 7],
     ["day30", "🗓", "A month in", "Play until day 30.", "Veteran", 100, () => Time.day >= 30],
@@ -20,24 +19,16 @@ const Achievements = (() => {
     ["relic3", "🏛", "Museum piece", "Own all 12 treasures.", "Curator", 1000, () => typeof Relics !== "undefined" && Relics.owned.length >= 12],
     ["land1", "🏠", "Landlord", "Buy a house to rent out.", "", 25, () => typeof Estate !== "undefined" && Estate.count >= 1],
     ["land2", "🏘", "Property baron", "Own 5 rental houses.", "Landlord", 250, () => typeof Estate !== "undefined" && Estate.count >= 5],
-    ["biz1", "🏢", "Businessperson", "Buy a business.", "", 25, () => typeof Ventures !== "undefined" && Ventures.count >= 1],
-    ["biz2", "🏭", "Entrepreneur", "Own 3 businesses or museums.", "Entrepreneur", 250, () => typeof Ventures !== "undefined" && Ventures.count >= 3],
     ["home3", "🏡", "Moving up", "Upgrade a house three times.", "", 40, () => { const o = Market.snapshot(); return Math.max(o.house, o.dhouse, o.chouse || 0, o.bhouse || 0) >= 3; }],
     ["home7", "🏰", "A palace", "Own the finest house in Cancún.", "Palace Owner", 500, () => (Market.snapshot().chouse || 0) >= 7],
-    ["share", "📈", "Shareholder", "Buy shares on the exchange.", "", 20, () => typeof Exchange !== "undefined" && Exchange.count > 0],
-    ["gold1", "🥇", "On the podium", "Win a gold medal in a race event.", "", 50, () => medals(1) >= 1],
-    ["gold3", "🏁", "Champion", "Win gold on all three courses of a city.", "Champion", 400, () => medals(1) >= 3],
     ["roof1", "🏢", "Rooftop landing", "Land an aircraft on a roof.", "", 30, () => typeof Car !== "undefined" && Car.roofs.n >= 1],
     ["roof2", "🌆", "Skyscraper pilot", "Land an aircraft on a roof 100 m above the street (the towers of Beijing).", "Sky Pilot", 200, () => typeof Car !== "undefined" && Car.roofs.max >= 100],
-    ["guild", "🛡", "Joiner", "Join or found a guild.", "", 20, () => typeof Guilds !== "undefined" && Guilds.inGuild],
     ["sea", "⛵", "Sea legs", "Arrive in a city by sea.", "", 20, () => typeof Voyage !== "undefined" && Voyage.count >= 1],
     ["sea3", "🧭", "Explorer", "Arrive in all three cities by sea.", "Explorer", 200, () => typeof Voyage !== "undefined" && Voyage.count >= 3],
     ["dive", "🤿", "Treasure diver", "Open a sunken chest in Cancún.", "", 25, () => typeof Cancun !== "undefined" && Cancun.stats.chests >= 1],
     ["dive2", "🏴‍☠️", "Wreck raider", "Open 25 sunken chests.", "Diver", 300, () => typeof Cancun !== "undefined" && Cancun.stats.chests >= 25],
     ["pyr1", "🔺", "Stonemason", "Lay a block of the pyramid.", "", 15, () => typeof Cancun !== "undefined" && Cancun.stats.laid >= 1],
     ["pyr2", "🗿", "Pyramid builder", "Lay 50 blocks.", "Builder", 200, () => typeof Cancun !== "undefined" && Cancun.stats.laid >= 50],
-    ["fish1", "🎣", "Angler", "Catch a fish.", "", 10, () => typeof Fishing !== "undefined" && Fishing.caught >= 1],
-    ["fish2", "🐟", "Master angler", "Catch 100 fish.", "Angler", 200, () => typeof Fishing !== "undefined" && Fishing.caught >= 100],
     ["story1", "📖", "Storyteller", "Finish the story of a city.", "Storyteller", 100, () => typeof Story !== "undefined" && Story.finished >= 1],
     ["story3", "📚", "Chronicler", "Finish the stories of all four cities.", "Chronicler", 600, () => typeof Story !== "undefined" && Story.finished >= 4],
     ["fest1", "🎊", "Festival-goer", "Find all eight festival tokens in one festival hunt.", "Reveller", 100, () => typeof FestHunt !== "undefined" && FestHunt.found >= 1],

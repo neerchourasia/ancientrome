@@ -116,7 +116,7 @@ const Account = (() => {
         mystery: typeof Mystery !== "undefined" ? Mystery.snapshot() : {},
         seasons: typeof Seasons !== "undefined" ? Seasons.snapshot() : {},
         tax: Tax.snapshot(),
-        jobs: Jobs.snapshot(),
+        jobs: typeof Jobs !== "undefined" ? Jobs.snapshot() : {},
         ships: Shipyard.snapshot(),
         disease: Disease.snapshot(),
         social: Social.snapshot(),
@@ -159,7 +159,7 @@ const Account = (() => {
     if (p.mystery && typeof p.mystery === "object" && typeof Mystery !== "undefined") Mystery.restore(p.mystery);
     if (p.seasons && typeof p.seasons === "object" && typeof Seasons !== "undefined") Seasons.restore(p.seasons);
     if (p.tax && typeof p.tax === "object") Tax.restore(p.tax);
-    if (p.jobs && typeof p.jobs === "object") Jobs.restore(p.jobs);
+    if (p.jobs && typeof p.jobs === "object" && typeof Jobs !== "undefined") Jobs.restore(p.jobs);
     if (p.ships && typeof p.ships === "object") Shipyard.restore(p.ships);
     if (p.disease && typeof p.disease === "object") Disease.restore(p.disease);
     if (p.estate && typeof p.estate === "object" && typeof Estate !== "undefined") Estate.restore(p.estate);

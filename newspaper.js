@@ -33,7 +33,7 @@ const Newspaper = (() => {
     if (!online) parts.push(el("p", tr("The world news needs the game server: log in and wait to be connected."), "hire-far"));
     else if (!got) parts.push(el("p", tr("The crier is collecting the news…"), "hire-far"));
     else if (!news.length) parts.push(el("p", tr("Nothing has happened yet."), "hire-far"));
-    for (const n of news) parts.push(el("p", `${n.city ? "📍 " : "• "}${n.text} · ${ago(n.t)}`, "np-line"));
+    for (const n of news) if (!/guild|caravan/i.test(n.text || "")) parts.push(el("p", `${n.city ? "📍 " : "• "}${n.text} · ${ago(n.t)}`, "np-line"));
     body.replaceChildren(...parts);
   }
   function heard(m) { news = Array.isArray(m.list) ? m.list : []; got = true; if ($n("newspanel") && $n("newspanel").classList.contains("show")) render(); }

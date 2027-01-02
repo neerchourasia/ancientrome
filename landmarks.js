@@ -31,7 +31,7 @@ const LANDMARKS = [
     fact: "The Circus Maximus ran on its workers: grooms, trainers, track-menders and the gatekeepers who dropped the rope for every race.",
   },
   {
-    id: "harbour", game: true, name: "The Harbour (Portus)", sub: "Sail your own ships: fish, trade and fight pirates",
+    id: "harbour", game: true, name: "The Harbour (Portus)", sub: "Sail your own ships: trade and fight pirates",
     x: 50, z: 82, r: 40, stand: [50, 74],
     text: "A stone basin south-west of the Forum where you can sail the ships you designed in the shipyard. Stand at the gate and press F to board. Out on the water, slow down over a ring of ripples and press F to fish; sail up to a pier and press F to sell your fish and trade grain and wine between Ostia wharf and Portus quay. Pirates come for ships that carry something worth taking: sink them for a bounty.",
     fact: "Rome's real harbours were downriver on the Tiber at Ostia and, from 112 AD, at Portus, the great hexagonal basin built by Claudius and Trajan, through which most of the city's grain arrived.",
@@ -41,12 +41,6 @@ const LANDMARKS = [
     x: 250, z: -40, r: 30, stand: [160, -40],
     text: "A street of houses east of the Forum. Everyone who is online has a house here, with their name over the door. Walk up to someone else's door and press F to break in: you take 100 denarii, pick a getaway vehicle and run before the owner catches you. If they do, you lose 100 denarii to them. You need to be online (Play online) and the owner must be in Rome.",
     fact: "Wealthy Romans lived in a domus, a single-family town house built round an atrium. Most people lived in crowded apartment blocks (insulae).",
-  },
-  {
-    id: "hypogeum", game: true, only: "ancient", name: "The Hypogeum Jobs", sub: "Work in the cellars under the Colosseum",
-    x: 318, z: 66, r: 16, stand: [318, 50],
-    text: "A stone stair-house by the Colosseum's west gate leads down to the hypogeum, the cellars under the arena. Go down and press F at a workplace: turn the capstan that raises the lifts, feed the beasts in their cages or hoist the scenery. You are paid in denarii, and rise in rank with every shift.",
-    fact: "The hypogeum was added under Domitian, after the Colosseum opened. Around 80 winches and lifts raised animals and scenery straight up into the arena.",
   },
   {
     id: "market", game: true, name: "The Market", sub: "Food, clothes, rides, houses and a healer",

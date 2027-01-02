@@ -18,7 +18,7 @@ const Journey = (() => {
 
   function watch() {
     if (typeof started === "undefined" || !started) return;
-    if (!startedNoted) { startedNoted = true; note("play", `started playing (${who()}), ${city} ${era}`); last = { city, era, mode, car: Car.current || "", who: who(), dead: false }; items = new Set(Market.snapshot().items); shifts = Jobs.snapshot().shifts; coins = Vitals.coins; last.seen = discovered.size; return; }
+    if (!startedNoted) { startedNoted = true; note("play", `started playing (${who()}), ${city} ${era}`); last = { city, era, mode, car: Car.current || "", who: who(), dead: false }; items = new Set(Market.snapshot().items); shifts = typeof Jobs !== "undefined" ? Jobs.snapshot().shifts : 0; coins = Vitals.coins; last.seen = discovered.size; return; }
     if (city !== last.city) { note("city", city); last.city = city; }
     if (era !== last.era) { note("era", era); last.era = era; }
     if (mode !== last.mode) {
@@ -40,7 +40,7 @@ const Journey = (() => {
     for (const id of cur) if (!items.has(id)) note("buy", itemName(id));
     for (const id of items) if (!cur.has(id)) note("sell", itemName(id));
     items = cur;
-    const sh = Jobs.snapshot().shifts; if (sh > shifts) note("job", `finished a job shift (${sh} in all)`); shifts = sh;
+    const sh = typeof Jobs !== "undefined" ? Jobs.snapshot().shifts : 0; if (sh > shifts) note("job", `finished a job shift (${sh} in all)`); shifts = sh;
     const c = Vitals.coins; if (Math.abs(c - coins) >= 300) { note("money", `${c > coins ? "+" : ""}${Math.round(c - coins)} denarii (now ${c})`); coins = c; }
   }
 
