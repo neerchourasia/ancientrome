@@ -67,8 +67,6 @@ const Market = (() => {
     ["r_skull", "Crystal skull", 2500, "A skull of clear rock crystal. Nobody knows who made it."],
   ];
   const ITEMS = {
-    ner_tee: { type: "wear", slot: "body", ner: true, name: "Ner T-shirt", price: 60, note: "A black T-shirt with a white N on the chest. (Only the Ner store gives it.)" },
-    ner_cap: { type: "wear", slot: "head", ner: true, name: "Ner cap", price: 35, note: "A black cap with a short peak. (Only the Ner store gives it.)" },
     wreath: { type: "wear", slot: "head", name: "Laurel wreath", price: 60, note: "The crown of a victor." },
     helmet: { type: "wear", slot: "head", name: "Crested helmet", price: 120, note: "Bronze, with a crimson crest." },
     crown: { type: "wear", slot: "head", name: "Golden crown", price: 250, note: "Fit for an emperor." },
@@ -90,7 +88,6 @@ const Market = (() => {
     monkey: { type: "pet", slot: "pet", name: "Monkey", price: 140, note: "A cheeky monkey with long arms that scampers after you. Helps: Grabs half your money back when a thief steals it." },
     peacock: { type: "pet", slot: "pet", name: "Peacock", price: 160, note: "A blue and green peacock, its long tail fanning out behind it. Helps: Quests pay 15% more." },
     owl: { type: "pet", slot: "pet", name: "Owl", price: 170, note: "The owl of Minerva, gliding in slow circles above you. Helps: Tells you tomorrow's weather every morning." },
-    ner_pet: { type: "pet", slot: "pet", ner: true, name: "Ner pet", price: 100, note: "A little black and white creature from Ner place that trots along behind you. It came free with your Ner. (Only the Ner store gives it.)" },
     cub: { type: "pet", slot: "pet", name: "Lion cub", price: 260, note: "A golden lion cub that trots at your heel. Helps: Scares off thieves." },
     bicycle: { type: "car", name: "Bicycle", price: 60, note: "Pedal-powered and cheap. Top speed 27 km/h." },
     motorcycle: { type: "car", name: "Motorcycle", price: 350, note: "A fast, light motorbike. Top speed 122 km/h." },
@@ -102,7 +99,6 @@ const Market = (() => {
     scooter: { type: "car", name: "Vespa scooter", price: 250, note: "Quick and nimble. Top speed 54 km/h." },
     citycar: { type: "car", name: "City car", price: 500, note: "A blue runabout. Top speed 86 km/h." },
     plane: { type: "car", air: true, name: "Light plane", price: 3500, note: "A small propeller plane for the modern cities. Build up speed on a long straight street, hold Space above about 100 km/h to take off, and land gently. Fly to the edge of a city and press F to fly on to the next one. Top speed 223 km/h." },
-    nercar: { type: "car", name: "NERCAR", price: 1000000, note: "The car that the owner of this game made." },
     sportscar: { type: "car", name: "Sports car", price: 1200, note: "Low, red and fast. Top speed 130 km/h." },
     rickshaw: { type: "car", name: "Cycle rickshaw", price: 200, note: "Pedal-powered, in bright colours. Top speed 25 km/h." },
     oxcart: { type: "mount", name: "Bullock cart", price: 150, note: "A wooden cart pulled by an ox. Top speed 18 km/h." },
@@ -175,7 +171,9 @@ const Market = (() => {
     f_chai: F("Cup of chai", 4, 5, "Sweet milky tea.", ["delhi", "modern"]),
     f_momos: F("Plate of momos", 14, 20, "Steamed dumplings with a red chilli sauce.", ["delhi", "modern"]),
     f_butter: F("Butter chicken and naan", 28, 38, "Rich, creamy and filling.", ["delhi", "modern"]),
-  };
+    f_dal_and_rice: F("Dal and rice", 12, 18, "A bowl of yellow dal with steamed rice.", ["delhi", "ancient"]),
+    f_dal_and_rice_m: F("Dal and rice", 12, 18, "A bowl of yellow dal with steamed rice.", ["delhi", "modern"]),
+ };
   // festival dishes: sold only while their festival lasts
   const FD = (name, price, heal, note, where, fest) => ({ ...F(name, price, heal, note, where), fest });
   Object.assign(FOODS, {   // Cancún and Chichén Itzá: Maya cooking in the ancient city, Yucatán dishes today
@@ -217,16 +215,16 @@ const Market = (() => {
   const CURES = {
     c_tea: { type: "cure", name: "Hot honey and herb drink", price: 10, note: "Cures a cold.", cures: ["cold"], where: ["rome"] },
     c_tonic: { type: "cure", name: "Bitter bark tonic", price: 40, note: "Cures marsh fever, food poisoning and heatstroke.", cures: ["fever", "poison", "heat"], where: ["rome"] },
-    c_theriac: { type: "cure", name: "Theriac", price: 130, note: "The great antidote of Rome: cures any illness, even plague.", cures: ["cold", "fever", "poison", "heat", "plague", "Ner"], where: ["rome"] },
+    c_theriac: { type: "cure", name: "Theriac", price: 130, note: "The great antidote of Rome: cures any illness, even plague.", cures: ["cold", "fever", "poison", "heat", "plague"], where: ["rome"] },
     c_ginger: { type: "cure", name: "Ginger and jujube tea", price: 10, note: "A hot sweet tea that cures a cold.", cures: ["cold"], where: ["beijing"] },
     c_herbal: { type: "cure", name: "Herbal decoction", price: 40, note: "A bitter brew from the physician's shop. Cures fever, food poisoning and heatstroke.", cures: ["fever", "poison", "heat"], where: ["beijing"] },
-    c_ginseng: { type: "cure", name: "Ginseng and lingzhi", price: 130, note: "The strongest remedy of the imperial physicians: cures any illness, even plague.", cures: ["cold", "fever", "poison", "heat", "plague", "Ner"], where: ["beijing"] },
+    c_ginseng: { type: "cure", name: "Ginseng and lingzhi", price: 130, note: "The strongest remedy of the imperial physicians: cures any illness, even plague.", cures: ["cold", "fever", "poison", "heat", "plague"], where: ["beijing"] },
     c_lime: { type: "cure", name: "Honey and lime tea", price: 10, note: "A hot tea of lime leaves and honey that cures a cold.", cures: ["cold"], where: ["cancun"] },
     c_soursop: { type: "cure", name: "Soursop leaf tonic", price: 40, note: "Cures fever, food poisoning and heatstroke.", cures: ["fever", "poison", "heat"], where: ["cancun"] },
-    c_chilam: { type: "cure", name: "The h-men's great remedy", price: 130, note: "The strongest cure of the Maya healers: cures any illness, even plague.", cures: ["cold", "fever", "poison", "heat", "plague", "Ner"], where: ["cancun"] },
+    c_chilam: { type: "cure", name: "The h-men's great remedy", price: 130, note: "The strongest cure of the Maya healers: cures any illness, even plague.", cures: ["cold", "fever", "poison", "heat", "plague"], where: ["cancun"] },
     c_kadha: { type: "cure", name: "Tulsi and ginger kadha", price: 10, note: "A hot herbal drink that cures a cold.", cures: ["cold"], where: ["delhi"] },
     c_neem: { type: "cure", name: "Neem and giloy tonic", price: 40, note: "Cures fever, food poisoning and heatstroke.", cures: ["fever", "poison", "heat"], where: ["delhi"] },
-    c_rasa: { type: "cure", name: "Ayurvedic rasayana", price: 130, note: "The strongest medicine of the vaidyas: cures any illness, even plague.", cures: ["cold", "fever", "poison", "heat", "plague", "Ner"], where: ["delhi"] },
+    c_rasa: { type: "cure", name: "Ayurvedic rasayana", price: 130, note: "The strongest medicine of the vaidyas: cures any illness, even plague.", cures: ["cold", "fever", "poison", "heat", "plague"], where: ["delhi"] },
   };
   Object.assign(FOODS, {   // more dishes in every city and era
     f_figs: F("Figs and dates", 7, 11, "Sweet dried fruit, the sweets of ancient Rome.", ["rome", "ancient"]),
@@ -417,7 +415,7 @@ const Market = (() => {
         li.append(note); ul.append(li);
         return [h, ul];
       }
-      for (const [id, it] of Object.entries(ITEMS).filter(([fid, x]) => (x.type === "car" && x.air ? "air" : x.type) === type && (type !== "food" || foodHere(x)) && (!x.ner || def.ownedOnly) && (type !== "cure" || x.where[0] === (typeof city !== "undefined" ? city : "rome")) && (!def.ownedOnly || s.items.includes(fid)))) {
+      for (const [id, it] of Object.entries(ITEMS).filter(([fid, x]) => (x.type === "car" && x.air ? "air" : x.type) === type && (type !== "food" || foodHere(x)) && (type !== "cure" || x.where[0] === (typeof city !== "undefined" ? city : "rome")) && (!def.ownedOnly || s.items.includes(fid)))) {
         const li = document.createElement("li"), txt = document.createElement("span"), b = document.createElement("button");
         const name = document.createElement("strong"), note = document.createElement("small");
         name.textContent = it.name; note.textContent = it.type === "weapon" ? `${it.note} ${Weapons.describe(id)}` : it.note;

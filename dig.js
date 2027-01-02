@@ -1,5 +1,5 @@
 "use strict";
-// Archaeology dig: ⛏ Archaeology dig in the menu (Play and compete). Every city (and Ner place, on its plaza) has three dig sites (a roped-off trench with a spoil heap and a sieve, near some of its sights). Stand by one and open the
+// Archaeology dig: ⛏ Archaeology dig in the menu (Play and compete). Every city has three dig sites (a roped-off trench with a spoil heap and a sieve, near some of its sights). Stand by one and open the
 // menu to dig: a grid of sand covers three buried finds, and you have 40 strokes. The BRUSH takes one layer off one square (and you can drag it); it never harms anything. The TROWEL takes two layers off one
 // square and one off its four neighbours for two strokes, which is quicker, but a trowel that lands on a find cracks it (a cracked find is worth less). A speck of colour shows through the sand when something
 // lies just under it, so brush first, and trowel where there is only sand. Find all three and every one is taken out and written up: it pays its worth (less for cracks, 25% more if none cracked) and is kept in
@@ -8,7 +8,7 @@
 
 const Dig = (() => {
   const T = THREE, COLS = 8, ROWS = 6, CELL = 60, STROKES = 40, REST = 3 * 60000, REACH = 28, BONUS = 400, KEY = "rome-dig";
-  const CITIES = { rome: "Rome", delhi: "Delhi", cancun: "Cancún", beijing: "Beijing", ner: "Ner place (fake)" };
+  const CITIES = { rome: "Rome", delhi: "Delhi", cancun: "Cancún", beijing: "Beijing" };
   const SITE_NEAR = {                                                       // the sights each city's three sites stand near
     rome: ["forum", "palatine", "hercules"], delhi: ["d-haveli", "d-serai", "d-katra"], cancun: ["c-castillo", "c-warriors", "c-cenote"], beijing: ["b-heaven", "b-drum", "b-hutong"],
   };
@@ -17,11 +17,6 @@ const Dig = (() => {
     ["amphora", "rome", "🏺", "Olive-oil amphora", 40, "Amphorae carried oil, wine and fish sauce. The broken ones were piled up into a hill in Rome, Monte Testaccio, still about 35 metres high and made of tens of millions of jars."],
     ["denarius", "rome", "🪙", "Silver denarius of Hadrian", 60, "Hadrian's coins show him with a beard, a new fashion: the emperors before him were clean-shaven. A denarius was roughly a day's pay for a soldier."],
     ["lamp", "rome", "🕯️", "Clay oil lamp", 30, "Romans lit their homes with lamps that burned olive oil, made in moulds by the thousand. The light was small and flickering."],
-    ["ner", "ner", "🧑", "Ner", 40, "Ners are ners because ners are ners."],
-    ["nercoin", "ner", "🪙", "Ner coin", 30, "A coin with a Ner on one side and a Ner on the other. Nobody can agree which side is up."],
-    ["nermask", "ner", "🎭", "Ner mask", 60, "Worn at the old Ner festivals, so the Ners could not tell which Ner was which."],
-    ["nervase", "ner", "🏺", "Ner vase", 45, "A black and white vase for keeping Ner in. It was found empty, which is how Ner is best kept."],
-    ["nerkey", "ner", "🗝️", "Ner key", 70, "It opens the door of the Ner store. Or it opens nothing: with Ner it is hard to tell."],
     ["gladius", "rome", "🗡️", "Legionary's gladius", 80, "The short sword of the legions, about half a metre long, made for stabbing in a tight line of shields."],
     ["ring", "rome", "💍", "Signet ring", 70, "Romans pressed their rings into wax to seal letters and contracts, the way we sign our names."],
     ["tablet", "rome", "📜", "Wax writing tablet", 50, "Children and clerks wrote on wax with a pointed stylus, then smoothed the wax flat to write again."],
@@ -56,29 +51,10 @@ const Dig = (() => {
 
   let scene = null, shown = [], key = "", sites = {}, siteT = 1.5, noted = new Set(), tab = "dig", cur = null, noteT = 0;
   const period = () => (era === "modern" ? "modern" : skin ? "mid" : "ancient");
-  // the Ner mask has a picture of its own, drawn here (a white mask with brown eyes and a straight mouth, and red ribbons), where the other finds have an emoji
-  let maskCv = null;
-  function nerMask() {
-    if (maskCv) return maskCv;
-    const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d");
-    const blob = (cx, cy, rx, ry, rot, fill) => { x.beginPath(); x.ellipse(cx, cy, rx, ry, rot, 0, Math.PI * 2); x.fillStyle = fill; x.fill(); };
-    x.translate(0, -8);                                                                                  // (the whole picture a little up, and the face a little left, so the face is in the middle)
-    x.lineCap = "round"; x.strokeStyle = "#e0583a"; x.lineWidth = 9;                                    // the ribbons
-    x.beginPath(); x.moveTo(104, 30); x.quadraticCurveTo(122, 48, 108, 76); x.stroke();
-    x.beginPath(); x.moveTo(6, 118); x.quadraticCurveTo(10, 96, 24, 88); x.stroke();
-    x.translate(-4, 0);
-    x.beginPath(); x.ellipse(68, 72, 38, 46, 0, 0, Math.PI * 2); x.fillStyle = "#ffffff"; x.fill();     // the white mask with a dashed gold edge
-    x.setLineDash([7, 7]); x.strokeStyle = "#f2b705"; x.lineWidth = 4; x.stroke(); x.setLineDash([]);
-    blob(54, 62, 6, 10, 0.1, "#a86400"); blob(82, 56, 6, 11, -0.1, "#a86400");                          // the eyes
-    x.strokeStyle = "#7a3f00"; x.lineWidth = 9; x.beginPath(); x.moveTo(54, 90); x.lineTo(88, 83); x.stroke();      // the mouth
-    return (maskCv = c);
-  }
-  const custom = (a) => (a.id === "nermask" ? nerMask() : null);
-  const where = () => (typeof NerPlace !== "undefined" && NerPlace.active ? "ner" : city);        // Ner place is "in Rome" for the rest of the game, but it has its own dig sites and finds
+  const where = () => city;
 
   // ---- where the sites are: the first clear patch near each sight (the same for everybody)
   function pickSites() {
-    if (where() === "ner") return NerPlace.digSites().map(([x, z, yaw], i) => ({ x, z, yaw, id: `ner:${i}`, near: "ner" }));      // (fixed places on the plaza)
     const saved = dynBlockers.map((d) => d.on); dynBlockers.forEach((d) => { d.on = false; });
     const out = [], hs = typeof MountHire !== "undefined" ? MountHire.site : null;                       // (not on top of the mount hire stand)
     try {
@@ -111,9 +87,9 @@ const Dig = (() => {
     add(new T.CylinderGeometry(0.05, 0.05, 2.6, 6), wood, 4.2, 1.3, -3.4); const shade = add(new T.ConeGeometry(2.0, 0.6, 12), lam(0xe8dcc0), 4.2, 2.7, -3.4);
     add(new T.BoxGeometry(0.7, 0.45, 0.5), wood, -1.6, 0.22, 3.1);
     const cv = document.createElement("canvas"); cv.width = 512; cv.height = 128; const x = cv.getContext("2d");
-    x.fillStyle = "rgba(34,26,16,.9)"; x.strokeStyle = "#3ec97c"; x.lineWidth = 6; x.beginPath(); x.roundRect(6, 14, 500, 100, 18); x.fill(); x.stroke();
+    x.fillStyle = "rgba(34,26,16,.9)"; x.strokeStyle = "#ffe066"; x.lineWidth = 6; x.beginPath(); x.roundRect(6, 14, 500, 100, 18); x.fill(); x.stroke();
     x.fillStyle = "#f1ead8"; x.font = "bold 40px sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("⛏ " + tr("Dig site"), 256, 50, 470);
-    x.font = "26px sans-serif"; x.fillStyle = "#3ec97c"; x.fillText(tr("open the menu to dig"), 256, 88, 470);
+    x.font = "26px sans-serif"; x.fillStyle = "#ffe066"; x.fillText(tr("open the menu to dig"), 256, 88, 470);
     const sp = new T.Sprite(new T.SpriteMaterial({ map: new T.CanvasTexture(cv), transparent: true, depthWrite: false })); sp.scale.set(8, 2, 1); sp.position.set(0, 4.2, 0); sp.userData.label = true; g.add(sp);
     g.userData.shade = shade; return g;
   }
@@ -187,9 +163,8 @@ const Dig = (() => {
     for (const it of cur.items) {                                                                  // the buried finds (the sand hides them)
       g2.save(); g2.beginPath(); g2.rect(it.x * CELL, it.y * CELL, it.w * CELL, it.h * CELL); g2.clip();
       g2.fillStyle = "rgba(255,240,200,.14)"; g2.fillRect(it.x * CELL, it.y * CELL, it.w * CELL, it.h * CELL);
-      const im = custom(it.a), mx = (it.x + it.w / 2) * CELL, my = (it.y + it.h / 2) * CELL;
-      if (im) { const sz = Math.min(it.w, it.h * 1.4) * CELL * 0.9; g2.drawImage(im, mx - sz / 2, my - sz / 2, sz, sz); }
-      else { g2.font = `${Math.min(it.w, it.h * 1.4) * CELL * 0.78}px serif`; g2.textAlign = "center"; g2.textBaseline = "middle"; g2.fillText(it.a.pic, mx, my + 3); }
+      const mx = (it.x + it.w / 2) * CELL, my = (it.y + it.h / 2) * CELL;
+      g2.font = `${Math.min(it.w, it.h * 1.4) * CELL * 0.78}px serif`; g2.textAlign = "center"; g2.textBaseline = "middle"; g2.fillText(it.a.pic, mx, my + 3);
       if (it.cracks) { g2.strokeStyle = "#c0262b"; g2.lineWidth = 3; g2.beginPath(); g2.moveTo(it.x * CELL + 8, it.y * CELL + 8); g2.lineTo((it.x + it.w / 2) * CELL, (it.y + it.h / 2) * CELL - 6); g2.lineTo((it.x + it.w) * CELL - 10, (it.y + it.h) * CELL - 8); g2.stroke(); }
       g2.restore();
     }
@@ -262,8 +237,7 @@ const Dig = (() => {
       const grid = el("div", undefined, "pm-grid");
       for (const a of list) {
         const f = found(a), card = el("div", undefined, "pm-card" + (f ? " done" : ""));
-        const ph = el("div", f && custom(a) ? undefined : f ? a.pic : "❔", "pm-ph");
-        if (f && custom(a)) { const im = document.createElement("img"); im.src = custom(a).toDataURL(); im.alt = a.name; im.style.height = "58px"; ph.append(im); }
+        const ph = el("div", f ? a.pic : "❔", "pm-ph");
         card.append(ph, el("strong", f ? tr(a.name) : "???"));
         card.append(el("small", f ? `${tr("found")} ×${f.n} · ${tr("best")} ${f.best}%` : tr("not found yet")));
         if (f) card.append(el("small", tr(a.text)));
@@ -280,7 +254,7 @@ const Dig = (() => {
   function update(dt) {
     if (!scene || typeof started === "undefined" || !started) return;
     const k = `${where()}|${period()}`;
-    if (!sites[k] && mode === "walk" && (SITE_NEAR[where()] || where() === "ner")) { siteT -= dt; if (siteT <= 0) { sites[k] = pickSites(); siteT = 1.5; } }
+    if (!sites[k] && mode === "walk" && SITE_NEAR[where()]) { siteT -= dt; if (siteT <= 0) { sites[k] = pickSites(); siteT = 1.5; } }
     if (k !== key || (sites[k] && shown.length !== sites[k].length)) rebuild();
     noteT -= dt; if (noteT > 0) return; noteT = 0.5;
     for (const s of shown) {
@@ -291,5 +265,5 @@ const Dig = (() => {
   }
   function bind() { const b = $d("btn-dig"); if (b) b.addEventListener("click", open); const p = $d("digpanel"); if (p) p.addEventListener("click", (e) => { if (e.target.classList.contains("dclose")) { cv = null; } }); }
   function build(sc) { scene = sc; }
-  return { build, bind, open, update, ARTS, nerMask, get store() { return store; }, get sites() { return here(); }, get cur() { return cur; }, newDig, brush, trowel, nearest };
+  return { build, bind, open, update, ARTS, get store() { return store; }, get sites() { return here(); }, get cur() { return cur; }, newDig, brush, trowel, nearest };
 })();

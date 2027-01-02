@@ -398,13 +398,6 @@ const I18n = (() => {
     ["Snack box", "Caja de snacks", "Scatola di snack", "नाश्ते का डिब्बा", "零食盒"],
     ["Umbrella", "Paraguas", "Ombrello", "छाता", "雨伞"],
     ["Phone card", "Tarjeta telefónica", "Scheda telefonica", "फ़ोन कार्ड", "电话卡"],
-    ["Ner T-shirt", "Camiseta Ner", "Maglietta Ner", "नेर टी-शर्ट", "Ner T恤"],
-    ["Ner cap", "Gorra Ner", "Cappellino Ner", "नेर टोपी", "Ner帽子"],
-    ["Ner mug", "Taza Ner", "Tazza Ner", "नेर मग", "Ner马克杯"],
-    ["Ner water bottle", "Botella de agua Ner", "Borraccia Ner", "नेर पानी की बोतल", "Ner水瓶"],
-    ["Ner poster", "Póster Ner", "Poster Ner", "नेर पोस्टर", "Ner海报"],
-    ["Ner stickers", "Pegatinas Ner", "Adesivi Ner", "नेर स्टिकर", "Ner贴纸"],
-    ["Ner keyring", "Llavero Ner", "Portachiavi Ner", "नेर कीरिंग", "Ner钥匙圈"],
     ["Cacao beans", "Granos de cacao", "Semi di cacao", "कोको की फलियाँ", "可可豆"],
     ["Vanilla pods", "Vainas de vainilla", "Baccelli di vaniglia", "वनीला की फलियाँ", "香草荚"],
     ["Honey jar", "Tarro de miel", "Vasetto di miele", "शहद का मर्तबान", "蜂蜜罐"],
@@ -911,23 +904,7 @@ const I18n = (() => {
     ["good", "buenas", "buone", "अच्छे", "不错"],
     ["missed", "falladas", "mancate", "चूके", "错过"],
     ["best run", "mejor racha", "serie migliore", "सबसे लंबी लय", "最长连击"],
-    // Ner place and the Ner store
-    ["Ner store", "Tienda Ner", "Negozio Ner", "नेर की दुकान", "Ner商店"],
-    ["The Ner keeper", "El dueño de la tienda Ner", "Il negoziante Ner", "नेर दुकान का मालिक", "Ner店主"],
-    ["Welcome to Ner place! Everything here is Ner.", "¡Bienvenido a Ner place! Aquí todo es Ner.", "Benvenuto a Ner place! Qui tutto è Ner.", "नेर प्लेस में आपका स्वागत है! यहाँ सब कुछ नेर है।", "欢迎来到Ner之地!这里一切都是Ner。"],
-    ["Ner place (fake)", "Ner place (falso)", "Ner place (finto)", "नेर प्लेस (नकली)", "Ner之地(假)"],
-    ["From Ner place (fake)", "De Ner place (falso)", "Da Ner place (finto)", "नेर प्लेस (नकली) से", "来自Ner之地(假)"],
-    ["🏠 Ner place (fake)", "🏠 Ner place (falso)", "🏠 Ner place (finto)", "🏠 नेर प्लेस (नकली)", "🏠 Ner之地(假)"],
-    ["🏠 Ner place (fake): walk in through the gate to the Ner store. The menu button takes you back.", "🏠 Ner place (falso): entra por la puerta hasta la tienda Ner. El botón del menú te devuelve.", "🏠 Ner place (finto): entra dal cancello fino al negozio Ner. Il pulsante del menu ti riporta indietro.", "🏠 नेर प्लेस (नकली): फाटक से अंदर जाकर नेर की दुकान तक जाइए। मेनू का बटन आपको वापस ले जाता है।", "🏠 Ner之地(假):从大门走进去,就是Ner商店。菜单按钮可以带你回去。"],
-    ["Leave Ner place first (press its button in the menu).", "Sal primero de Ner place (pulsa su botón en el menú).", "Esci prima da Ner place (premi il suo pulsante nel menu).", "पहले नेर प्लेस से बाहर निकलिए (मेनू में उसका बटन दबाएँ)।", "请先离开Ner之地(按菜单里它的按钮)。"],
-    // gifts from the Ner store
     ["Your new pet is in your menagerie (Market, Your menagerie): press Bring along to take it with you.", "Tu nueva mascota está en tu casa de animales (Mercado, Tu casa de animales): pulsa Llevar contigo.", "Il tuo nuovo animale è nel tuo serraglio (Mercato, Il tuo serraglio): premi Porta con te.", "आपका नया पालतू आपके पशुशाला में है (बाज़ार, आपकी पशुशाला): साथ ले जाने के लिए दबाएँ।", "你的新宠物在你的动物园里(市场,你的动物园):按“带上”带它同行。"],
-    ["Your Ner T-shirt is in your dresser (Market, Your dresser): press Wear.", "Tu camiseta Ner está en tu vestidor (Mercado, Tu vestidor): pulsa Ponerse.", "La tua maglietta Ner è nel tuo guardaroba (Mercato, Il tuo guardaroba): premi Indossa.", "आपकी नेर टी-शर्ट आपकी अलमारी में है (बाज़ार, आपकी अलमारी): पहनने के लिए दबाएँ।", "你的Ner T恤在你的衣柜里(市场,你的衣柜):按“穿上”。"],
-    ["Your Ner cap is in your dresser (Market, Your dresser): press Wear.", "Tu gorra Ner está en tu vestidor (Mercado, Tu vestidor): pulsa Ponerse.", "Il tuo cappellino Ner è nel tuo guardaroba (Mercato, Il tuo guardaroba): premi Indossa.", "आपकी नेर टोपी आपकी अलमारी में है (बाज़ार, आपकी अलमारी): पहनने के लिए दबाएँ।", "你的Ner帽子在你的衣柜里(市场,你的衣柜):按“穿上”。"],
-    // the NERCAR at the Ner store
-    ["🚗 Buy a NERCAR (fake) · {0} ({1}% off)", "🚗 Comprar un NERCAR (falso) · {0} ({1}% de descuento)", "🚗 Compra un NERCAR (finto) · {0} ({1}% di sconto)", "🚗 NERCAR (नकली) खरीदें · {0} ({1}% की छूट)", "🚗 购买NERCAR(假)· {0}(优惠{1}%)"],
-    ["🚗 You own a NERCAR", "🚗 Ya tienes un NERCAR", "🚗 Possiedi già un NERCAR", "🚗 आपके पास NERCAR है", "🚗 你已经有NERCAR了"],
-    ["Your NERCAR is in your garage: take it out in the Garage, or in car and plane space.", "Tu NERCAR está en tu garaje: sácalo desde el garaje o en el espacio de coches y aviones.", "Il tuo NERCAR è nel garage: portalo fuori dal garage o nello spazio per auto e aerei.", "आपकी NERCAR आपके गैराज में है: उसे गैराज से या कार और विमान स्थान में निकालिए।", "你的NERCAR在车库里:从车库取出,或在车辆与飞机空间里取出。"],
   ];
   // phrases with a number or a name in them: [regular expression, { language: template with $1, $2... }]
   const PATTERNS = [

@@ -1,4 +1,4 @@
-// The frame round the screen: a ribbon in the yellow-green-blue colours whose inner edge wobbles, thick in one place and thin in another, with a few bumps, like a hand-drawn swoosh.
+// The frame round the screen: a ribbon in the yellow-red colours whose inner edge wobbles, thick in one place and thin in another, with a few bumps, like a hand-drawn swoosh.
 // (It also holds the one name-tag background that the labels over people and ships use: coolTagBg.)
 // It is one SVG over everything that never catches a click, drawn again when the window changes size.
 (function () {
@@ -6,8 +6,8 @@
   const NS = "http://www.w3.org/2000/svg", STEP = 6;
   const svg = document.createElementNS(NS, "svg");
   svg.id = "frame"; svg.setAttribute("aria-hidden", "true"); svg.setAttribute("focusable", "false");
-  svg.style.cssText = "position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:2147483000;pointer-events:none;filter:drop-shadow(0 0 5px rgba(56,189,248,.55))";
-  svg.innerHTML = '<defs><linearGradient id="frameGrad" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffe066"/><stop offset=".22" stop-color="#a6e35c"/><stop offset=".44" stop-color="#3ec97c"/><stop offset=".72" stop-color="#38bdf8"/><stop offset="1" stop-color="#5b8def"/></linearGradient></defs><path id="framePath" fill="url(#frameGrad)" fill-rule="evenodd" stroke="rgba(255,255,255,.9)" stroke-width="1.5"/>';
+  svg.style.cssText = "position:fixed;left:0;top:0;width:100vw;height:100vh;z-index:2147483000;pointer-events:none;filter:drop-shadow(0 0 5px rgba(226,59,47,.55))";
+  svg.innerHTML = '<defs><linearGradient id="frameGrad" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffe066"/><stop offset=".22" stop-color="#ffd24a"/><stop offset=".44" stop-color="#f5a623"/><stop offset=".72" stop-color="#e23b2f"/><stop offset="1" stop-color="#b3121a"/></linearGradient></defs><path id="framePath" fill="url(#frameGrad)" fill-rule="evenodd" stroke="rgba(255,255,255,.9)" stroke-width="1.5"/>';
   const path = svg.lastChild, grad = svg.firstChild.firstChild;
   // how far the inner edge is from the screen edge at distance s along the way round (pixels): thicker towards the top left, thinner at the bottom right, with waves and bumps
   const thick = (s, P) => {
@@ -34,14 +34,14 @@
   (document.body || document.documentElement).appendChild(svg);
 })();
 
-// The plate behind a name over a person or a ship (drawn on the 256 x 64 label canvas, text drawn by the caller on top): a rounded dark blue-green pill with a yellow-green-blue edge.
+// The plate behind a name over a person or a ship (drawn on the 256 x 64 label canvas, text drawn by the caller on top): a rounded dark red pill with a yellow-red edge.
 window.coolTagBg = function (g) {
   const r = 22, x = 5, y = 9, w = 246, h = 46;
   g.beginPath();
   g.moveTo(x + r, y); g.lineTo(x + w - r, y); g.arcTo(x + w, y, x + w, y + r, r); g.lineTo(x + w, y + h - r); g.arcTo(x + w, y + h, x + w - r, y + h, r);
   g.lineTo(x + r, y + h); g.arcTo(x, y + h, x, y + h - r, r); g.lineTo(x, y + r); g.arcTo(x, y, x + r, y, r); g.closePath();
-  g.fillStyle = "rgba(6,26,32,.82)"; g.fill();
+  g.fillStyle = "rgba(42,8,8,.82)"; g.fill();
   const gr = g.createLinearGradient(x, 0, x + w, 0);
-  gr.addColorStop(0, "#ffe066"); gr.addColorStop(0.25, "#a6e35c"); gr.addColorStop(0.5, "#3ec97c"); gr.addColorStop(0.75, "#38bdf8"); gr.addColorStop(1, "#5b8def");
+  gr.addColorStop(0, "#ffe066"); gr.addColorStop(0.25, "#ffd24a"); gr.addColorStop(0.5, "#f5a623"); gr.addColorStop(0.75, "#e23b2f"); gr.addColorStop(1, "#b3121a");
   g.lineWidth = 4; g.strokeStyle = gr; g.stroke();
 };

@@ -1,16 +1,16 @@
 "use strict";
-// Car and plane space (the file and the object are still called NercarSpace): a huge open field of grass with things to fly round, for your cars and planes and the NERCAR. 🚀 Car and plane space (in the menu) takes you there on foot; there, two buttons at the bottom of the
-// screen give you a vehicle: 🚗 Rent a NERCAR, ✈️ Rent a plane, 🛩️ Rent a jet, 🚁 Rent a helicopter or 🎈 Rent a balloon (see RENTALS: each is paid every time) or 🚗 Get out yours (a list of the cars and planes you own: buy them in the Market; no weather grounds a plane here). Press the menu button again to go back to where you were.
+// Car and plane space: a huge open field of grass with things to fly round, for your cars and planes. 🚀 Car and plane space (in the menu) takes you there on foot; there, buttons at the bottom of the
+// screen give you a vehicle: 🚗 Rent a car, ✈️ Rent a plane, 🛩️ Rent a jet, 🚁 Rent a helicopter or 🎈 Rent a balloon (see RENTALS: each is paid every time) or 🚗 Get out yours (a list of the cars and planes you own: buy them in the Market; no weather grounds a plane here). Press the menu button again to go back to where you were.
 // It is not a city of its own: it is built far away from the others (x = -60000; the game server clamps positions to 20000, which does no harm), so you are still "in Rome" as far as everything else is
 // concerned, and the walls of the map (BOUNDS) are swapped for the edges of the field while you are in it. The things to fly round (a tower, a ring of pillars, a gate to fly through, slalom walls and big
-// balls, and a scatter of pillars and balls over the whole field, thirty big gates, forty city blocks of towers and seventy long walls) are solid like any building (addBlockerBox / addBlockerCircle in physics.js), so the NERCAR crashes into them if you fly low.
-// Depends on game.js, car.js (the NERCAR), vitals.js (the money) and market.js (whether you own one) at run time.
+// balls, and a scatter of pillars and balls over the whole field, thirty big gates, forty city blocks of towers and seventy long walls) are solid like any building (addBlockerBox / addBlockerCircle in physics.js), so a vehicle crashes into them if you fly low.
+// Depends on game.js, car.js, vitals.js (the money) and market.js (whether you own a vehicle) at run time.
 
 const NercarSpace = (() => {
-  const OX = -60000, HALF = 50000;                                 // the middle of the field, and half of its width: 100 km across (the NERCAR crosses 900 m in half a second)
+  const OX = -60000, HALF = 50000;                                 // the middle of the field, and half of its width: 100 km across
   const K = 10, Z = 2;                                             // the layout below is drawn small: its distances are made K times longer and the things Z times bigger
   const RENTALS = [                                                // the rent buttons at the bottom of the screen: the button, the vehicle (a Car.MODELS id), what it is called and what it costs, every time (buying one in the Market costs more)
-    { btn: "ns-rent", id: "nercar", emoji: "🚗", name: "NERCAR", price: 50000 },        // (buying one costs 1,000,000)
+    { btn: "ns-rent", id: "citycar", emoji: "🚗", name: "car", price: 200 },            // the city car (buying: 500)
     { btn: "ns-rentplane", id: "plane", emoji: "✈️", name: "plane", price: 1000 },      // the light plane (buying: 3500)
     { btn: "ns-rentjet", id: "lightjet", emoji: "🛩️", name: "jet", price: 2500 },       // the light jet (buying: 8000)
     { btn: "ns-rentheli", id: "helicopter", emoji: "🚁", name: "helicopter", price: 1500 }, // (buying: 4500)
@@ -110,7 +110,7 @@ const NercarSpace = (() => {
       if (!active || mode !== "walk") { toast(Car.driving ? "You are already in a vehicle." : "Get out of what you are in first."); return; }
       if (!list.hidden) { list.hidden = true; return; }
       const mine = Object.keys(Market.ITEMS).filter((id) => Market.ITEMS[id].type === "car" && Car.MODELS[id] && (Car.MODELS[id].era || "modern") === "modern" && Market.owns(id));
-      if (!mine.length) { toast("You do not own a car or a plane yet. Buy one in the Market, or rent a NERCAR here."); return; }
+      if (!mine.length) { toast("You do not own a car or a plane yet. Buy one in the Market, or rent one here."); return; }
       list.replaceChildren(...mine.map((id) => {
         const b = document.createElement("button"); b.type = "button"; b.textContent = `${Market.ITEMS[id].name}`;
         b.addEventListener("click", () => { list.hidden = true; if (active && mode === "walk") Car.deploy(id); });
@@ -122,14 +122,13 @@ const NercarSpace = (() => {
 
   function enter() {
     if (active) return;
-    if (typeof NerPlace !== "undefined" && NerPlace.active) { toast("Leave Ner place first (press its button in the menu)."); return; }
     if (mode !== "walk" || panelOpen) { toast("Close what is open and get out of what you are in first"); return; }
     if (typeof Subway !== "undefined" && Subway.underground) { toast("Come up from the metro first (U on the platform)."); return; }
     if (!group) build();
     wire();
     saved = { city, period: periodNow(), x: player.x, z: player.z, yaw: player.yaw };
     if (city !== "rome") arriveIn("rome", null);
-    if (periodNow() !== "modern") setPeriod("modern");                 // (the NERCAR is a modern car)
+    if (periodNow() !== "modern") setPeriod("modern");                 // (cars and planes belong to the modern cities)
     active = true;
     group.visible = true;
     Object.assign(BOUNDS, FIELD);
@@ -137,7 +136,7 @@ const NercarSpace = (() => {
     $("#hud .top-left h1").innerHTML = "Time Machine <small>Car and plane space</small>";
     $("#map-title").textContent = "Car and plane space";
     setHud(true);
-    toast("🚀 Car and plane space: rent a NERCAR, a plane, a jet, a helicopter or a balloon, or get out one of yours (buttons at the bottom). The menu button takes you back.");
+    toast("🚀 Car and plane space: rent a car, a plane, a jet, a helicopter or a balloon, or get out one of yours (buttons at the bottom). The menu button takes you back.");
   }
 
   function leave() {

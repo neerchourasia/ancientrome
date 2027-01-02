@@ -43,9 +43,9 @@ const Comeback = (() => {
   function card() {
     const W = 1200, H = 630, c = document.createElement("canvas"); c.width = W; c.height = H;
     const g = c.getContext("2d");
-    const grad = g.createLinearGradient(0, 0, W, H); grad.addColorStop(0, "#0b161c"); grad.addColorStop(1, "#1d4f5a");
+    const grad = g.createLinearGradient(0, 0, W, H); grad.addColorStop(0, "#1a0c0c"); grad.addColorStop(1, "#6e1814");
     g.fillStyle = grad; g.fillRect(0, 0, W, H);
-    g.fillStyle = "#3ec97c"; g.fillRect(0, 0, W, 10); g.fillRect(0, H - 10, W, 10);
+    g.fillStyle = "#ffe066"; g.fillRect(0, 0, W, 10); g.fillRect(0, H - 10, W, 10);
     g.textAlign = "left"; g.fillStyle = "#e2b955"; g.font = "700 30px system-ui, sans-serif"; g.fillText("TIME MACHINE", 60, 90);
     g.fillStyle = "#ffffff"; g.font = "700 64px Georgia, serif";
     g.fillText(String(Character.name || "Player").slice(0, 16), 60, 190);
@@ -56,7 +56,7 @@ const Comeback = (() => {
     stats.forEach(([n, label], i) => {
       const x = 60 + i * 370;
       g.fillStyle = "rgba(255,255,255,.08)"; g.fillRect(x, 300, 340, 130);
-      g.fillStyle = "#3ec97c"; g.font = "700 56px system-ui, sans-serif"; g.fillText(String(n), x + 24, 372);
+      g.fillStyle = "#ffe066"; g.font = "700 56px system-ui, sans-serif"; g.fillText(String(n), x + 24, 372);
       g.fillStyle = "#ffffff"; g.font = "26px system-ui, sans-serif"; g.fillText(label, x + 24, 410);
     });
     const link = typeof Social !== "undefined" && Social.inviteLink ? Social.inviteLink() : location.origin + "/";

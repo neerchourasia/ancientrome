@@ -6,7 +6,7 @@
   <meta name="robots" content="noindex">
   <title>Suggest something · Time Machine</title>
   <style>
-    :root { --bg: #0b161c; --ink: #e9f4f4; --muted: #c9bd9f; --gold: #3ec97c; --card: #12262e; --line: rgba(62,201,124,.35); --ok: #8fd49a; --bad: #f0a090; --grad: linear-gradient(115deg,#ffe066 0%,#a6e35c 22%,#3ec97c 44%,#38bdf8 72%,#5b8def 100%); }
+    :root { --bg: #1a0c0c; --ink: #f4ead6; --muted: #c9bd9f; --gold: #ffe066; --card: #2a1414; --line: rgba(255,224,102,.35); --ok: #8fd49a; --bad: #f0a090; --grad: linear-gradient(115deg,#ffe066 0%,#ffd24a 22%,#f5a623 44%,#e23b2f 72%,#b3121a 100%); }
     * { box-sizing: border-box; }
     body { margin: 0; font: 16px/1.55 system-ui, sans-serif; color: var(--ink); background: var(--bg); }
     main { max-width: 680px; margin: 0 auto; padding: 28px 16px 56px; }
@@ -15,21 +15,21 @@
     .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 14px 0; }
     label { display: block; margin: 12px 0 4px; font-weight: 600; }
     label small { font-weight: 400; color: var(--muted); }
-    input[type=text], input[type=email], select, textarea { width: 100%; padding: 9px 10px; border-radius: 9px; border: 1px solid var(--line); background: #0b161c; color: var(--ink); font: inherit; }
+    input[type=text], input[type=email], select, textarea { width: 100%; padding: 9px 10px; border-radius: 9px; border: 1px solid var(--line); background: #1a0c0c; color: var(--ink); font: inherit; }
     textarea { min-height: 120px; resize: vertical; }
     .kinds { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .kinds label { margin: 0; padding: 12px; border: 1.5px solid var(--line); border-radius: 10px; cursor: pointer; font-weight: 700; }
     .kinds label small { display: block; }
     .kinds input { margin-right: 6px; }
-    .kinds label:has(input:checked) { border-color: #fff; background: rgba(62,201,124,.14); }
+    .kinds label:has(input:checked) { border-color: #fff; background: rgba(255,224,102,.14); }
     a { color: var(--gold); }
-    button { font: 700 1rem system-ui; cursor: pointer; padding: 9px 18px; border: 1.5px solid #fff; border-radius: 10px; color: #06232a; background: var(--grad); box-shadow: 0 2px 9px rgba(0,0,0,.4); }
+    button { font: 700 1rem system-ui; cursor: pointer; padding: 9px 18px; border: 1.5px solid #fff; border-radius: 10px; color: #3a1208; background: var(--grad); box-shadow: 0 2px 9px rgba(0,0,0,.4); }
     button[disabled] { opacity: .55; cursor: default; }
     .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
     #car-only[hidden] { display: none; }
     .ok { color: var(--ok); } .bad { color: var(--bad); }
     .count { float: right; font-weight: 400; color: var(--muted); font-size: .85rem; }
-    body::after { content: ""; position: fixed; inset: 0; pointer-events: none; border: 5px solid transparent; border-image: var(--grad) 1; box-shadow: inset 0 0 14px rgba(56,189,248,.45); }
+    body::after { content: ""; position: fixed; inset: 0; pointer-events: none; border: 5px solid transparent; border-image: var(--grad) 1; box-shadow: inset 0 0 14px rgba(226,59,47,.45); }
   </style>
 </head>
 <body>

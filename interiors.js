@@ -28,9 +28,6 @@ const Interiors = (() => {
       { name: "Chai stall", trade: "food", late: true, keeper: "The chaiwala", line: "Masala chai? Sit, sit, it is almost ready.", counter: 0x8a6a4a, goods: [0xc98b46, 0xe0d0a0, 0x8a4a2a], sign: "#2a5a4a" },
     ],
     cancunCentre: [{ name: "Visitor centre", trade: "goods", keeper: "The guide", line: "Welcome to Chichén Itzá! Ask me anything about the Maya.", counter: 0xb5835a, goods: [0xc4673c, 0x3f8a6a, 0xe0c060], sign: "#2a5a6a" }],
-    ner: [
-      { name: "Ner store", trade: "goods", late: true, keeper: "The Ner keeper", line: "Welcome to Ner place! Everything here is Ner.", counter: 0x333333, goods: [0x000000, 0xf2f2f0, 0x8a8a8a], sign: "#000000" },
-    ],
     cancunMaya: [
       { name: "Cacao seller", trade: "goods", keeper: "The cacao trader", line: "Cacao beans are money here. Taste a cup: thick, bitter and sweet.", counter: 0x8a5a3a, goods: [0x5a3a22, 0xe0c080, 0x8a4a2a], sign: "#5a3a22" },
       { name: "Obsidian trader", trade: "goods", keeper: "The stone trader", line: "Black glass from the volcano. It cuts sharper than any bronze.", counter: 0x5a5a5a, goods: [0x1a1a22, 0x3a3a44, 0x8a8a8a], sign: "#2a2a3a" },
@@ -340,7 +337,7 @@ const Interiors = (() => {
   }
 
   // The shop whose keeper you are standing near (in an open shop), for the F key and the prompt: { p, name, keeper, line, trade, city, id }
-  const CITY_OF = { ner: "ner", rome: "rome", delhi: "delhi", cancunCentre: "cancun", cancun: "cancun", cancunMaya: "cancun", beijingHall: "beijing", beijingCbd: "beijing" };
+  const CITY_OF = { rome: "rome", delhi: "delhi", cancunCentre: "cancun", cancun: "cancun", cancunMaya: "cancun", beijingHall: "beijing", beijingCbd: "beijing" };
   function keeperNear(x, z, feet = 0) {
     if (feet > 2) return null;
     for (const p of picked) {

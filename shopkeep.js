@@ -29,10 +29,6 @@ const Shopkeep = (() => {
     cacao: ["Cacao beans", 10, "cancun", "sack", 0x5a3a22, "Cacao seller"], vanilla: ["Vanilla pods", 25, "cancun", "tool", 0x2a1a10, "Cacao seller"], honey: ["Honey jar", 14, "cancun", "jar", 0xd9a030, "Cacao seller"],
     obsidian: ["Obsidian blade", 45, "cancun", "tool", 0x1a1a22, "Obsidian trader"], copal: ["Copal incense", 12, "cancun", "box", 0xe0d8b0, "Obsidian trader"], bowl: ["Painted bowl", 18, "cancun", "cup", 0xc4673c, "Obsidian trader"],
     snacks: ["Snack box", 6, "beijing", "box", 0xe23b3b, "Convenience store"], umbrella: ["Umbrella", 15, "beijing", "tool", 0x2c7fe0, "Convenience store"], phonecard: ["Phone card", 8, "beijing", "box", 0xf2c21b, "Convenience store"],
-    Ner: ["Ner", 100, "ner", "box", 0x000000, "Ner store"],
-    nertee: ["Ner T-shirt", 60, "ner", "sack", 0x000000, "Ner store"], nercap: ["Ner cap", 35, "ner", "disc", 0x000000, "Ner store"], nermug: ["Ner mug", 20, "ner", "cup", 0xf2f2f0, "Ner store"],
-    nerbottle: ["Ner water bottle", 25, "ner", "bottle", 0x8a8a8a, "Ner store"], nerposter: ["Ner poster", 30, "ner", "scroll", 0x000000, "Ner store"], nerstickers: ["Ner stickers", 8, "ner", "scroll", 0xf2f2f0, "Ner store"],
-    nerkeyring: ["Ner keyring", 15, "ner", "ring", 0x8a8a8a, "Ner store"],
   };
   // what the keepers can make from your goods: id: [name, value, city, shape, colour, ""] (made, not sold), and the recipe (the shop kind with the workbench, what it takes)
   Object.assign(GOODS, {
@@ -46,7 +42,7 @@ const Shopkeep = (() => {
     pearlring: ["Jeweller", "silverring", "pearls"], giftincense: ["Attar seller", "incense", "sandal"], seacompass: ["Dive shop", "compass", "shellnecklace"], cacaotreats: ["Cacao seller", "cacao", "vanilla", "honey"],
     ritualknife: ["Obsidian trader", "obsidian", "copal"], scholarset: ["Brush shop", "brush", "ink", "paper"], teaset: ["Tea shop", "longjing", "teapot"],
   };
-  const IDS = Object.keys(GOODS), CITY_NAMES = { rome: "Rome", delhi: "Old Delhi", cancun: "Cancún", beijing: "Beijing", ner: "Ner place (fake)" };
+  const IDS = Object.keys(GOODS), CITY_NAMES = { rome: "Rome", delhi: "Old Delhi", cancun: "Cancún", beijing: "Beijing" };
   const soldBy = (kind) => IDS.filter((id) => GOODS[id][5] === kind);
 
   const GOSSIP = {
@@ -114,8 +110,6 @@ const Shopkeep = (() => {
   }
   const repOf = (id) => level(st.rep[id] || 0);
   const buyPrice = (id) => Math.max(1, Math.round(mark(GOODS[id][1]) * (1 - DISCOUNT[repOf(shop.id)] - (st.shops[shop.id] ? 0.3 : 0))));
-  const NERCAR_OFF = 0.3;                                          // the Ner store sells the NERCAR this much cheaper than the Market (the shop owner's and the regular customer's discounts come on top)
-  const carPrice = () => Math.max(1, Math.round(mark(Market.ITEMS.nercar.price) * (1 - NERCAR_OFF - DISCOUNT[repOf(shop.id)] - (st.shops[shop.id] ? 0.3 : 0))));
   const shopCost = () => mark(shop.trade === "food" ? 900 : shop.trade === "clothes" ? 1100 : 1300);
   const rateOf = (o) => Math.round(o.price / 20 + Object.entries(o.stock).reduce((a, [id, n]) => a + GOODS[id][1] * 0.08 * n, 0));
   const pendingOf = (o) => Math.round(rateOf(o) * (typeof Payroll !== "undefined" ? Payroll.realDays(o.at) : 0));
@@ -145,7 +139,6 @@ const Shopkeep = (() => {
       if (shop.trade === "food") menu.append(btn(tr("🍞 See what is cooking"), () => { closePanels(); setTimeout(() => Market.open("food"), 0); }));
       else if (shop.trade === "clothes") menu.append(btn(tr("👘 See the clothes"), () => { closePanels(); setTimeout(() => Market.open("clothes"), 0); }));
       else menu.append(btn(tr("🛒 Buy"), go("buy")));
-      if (shop.kindName === "Ner store") menu.append(Market.owns("nercar") ? btn(tr("🚗 You own a NERCAR"), () => {}, true) : btn(T_("🚗 Buy a NERCAR (fake) · {0} ({1}% off)", carPrice(), Math.round(NERCAR_OFF * 100)), buyNercar));
       if (shop.trade === "goods") menu.append(btn(tr("💰 Sell your goods"), go("sell")));
       if (recipesOf(shop.kindName).length) menu.append(btn(tr("🛠️ Workbench"), go("craft")));
       menu.append(btn(tr("📊 Price board"), go("board")), btn(tr("🗣️ Ask about the neighbourhood"), go("gossip")));
@@ -269,14 +262,7 @@ const Shopkeep = (() => {
     if (Vitals.coins < price) { say(T_("The {0} costs {1} denarii (you have {2}).", tr(g[0]).toLowerCase(), price, Vitals.coins)); return; }
     const before = repOf(shop.id);
     Vitals.coins -= price; st.inv[id] = Math.min(99, owns(id) + 1); st.rep[shop.id] = (st.rep[shop.id] || 0) + price; Sfx.play("coin"); save();
-    say(T_("Bought: {0} for {1} denarii.", tr(g[0]), price) + (repOf(shop.id) > before ? " " + T_("★ You are a regular customer now: {0}% off.", Math.round(DISCOUNT[repOf(shop.id)] * 100)) : "") + nerGift(id));
-  }
-  // buying a Ner gives you a pet (the first time); buying the Ner T-shirt or the Ner cap gives you something to wear (the first time): they go to your menagerie and your dresser (market.js)
-  const NER_GIFTS = { Ner: ["ner_pet", "Your new pet is in your menagerie (Market, Your menagerie): press Bring along to take it with you."], nertee: ["ner_tee", "Your Ner T-shirt is in your dresser (Market, Your dresser): press Wear."], nercap: ["ner_cap", "Your Ner cap is in your dresser (Market, Your dresser): press Wear."] };
-  function nerGift(id) {
-    const gift = NER_GIFTS[id];
-    if (!gift || typeof Market === "undefined" || !Market.grant(gift[0])) return "";
-    return " 🎁 " + tr(gift[1]);
+    say(T_("Bought: {0} for {1} denarii.", tr(g[0]), price) + (repOf(shop.id) > before ? " " + T_("★ You are a regular customer now: {0}% off.", Math.round(DISCOUNT[repOf(shop.id)] * 100)) : ""));
   }
   function sell(id) {
     const p = sellPrice(id, shop.city), g = GOODS[id];
@@ -287,14 +273,6 @@ const Shopkeep = (() => {
     st.rep[shop.id] = (st.rep[shop.id] || 0) + Math.round(p / 2);
     Vitals.coins += p; Sfx.play("coin"); save();
     say(T_("Sold: {0} for {1} denarii.", tr(g[0]), p));
-  }
-
-  function buyNercar() {
-    if (Market.owns("nercar")) return;
-    const price = carPrice();
-    if (Vitals.coins < price) { say(T_("The {0} costs {1} denarii (you have {2}).", "NERCAR (fake)", price, Vitals.coins)); return; }
-    Vitals.coins -= price; Market.grant("nercar"); st.rep[shop.id] = (st.rep[shop.id] || 0) + price; Sfx.play("discover"); save();
-    say(T_("Bought: {0} for {1} denarii.", "NERCAR (fake)", price) + " " + tr("Your NERCAR is in your garage: take it out in the Garage, or in car and plane space."));
   }
 
   // an errand: a good from another goods shop in this city that exists in this era
