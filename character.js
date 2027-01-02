@@ -58,12 +58,12 @@ const Character = (() => {
     },
     senator: {
       name: "Senator", blurb: "Rich, respected and well taxed.",
-      perks: ["30% less tax", "+10% pay from jobs", "Much weaker sword (-30%), takes 20% more damage"],
+      perks: ["30% less tax", "+10% pay from taxi fares and passenger flights", "Much weaker sword (-30%), takes 20% more damage"],
       mods: { tax: 0.7, wage: 1.1, melee: 0.7, taken: 1.2 },
     },
     tabellarius: {
       name: "Tabellarius", blurb: "A courier, fast on foot and on the road.",
-      perks: ["Walks and runs 10% faster", "+25% pay for messages, parcels and cargo", "Weaker sword (-10%)"],
+      perks: ["Walks and runs 10% faster", "Weaker sword (-10%)"],
       mods: { walk: 1.1, delivery: 1.25, melee: 0.9 },
     },
   };

@@ -85,7 +85,7 @@ const Fares = (() => {
         const tp = standOf(fare.to), d = dist(st.x, st.z, tp);
         if (hudT <= 0) { hudT = 0.5; show(`🚕 Fare to ${fare.to.name}`, `${Math.round(d)} m to the ${cardinal(tp[0] - st.x, tp[1] - st.z)}. ${Math.max(0, Math.round(left))} s left. Stop at the sight to drop them off.`); }
         if (d < 16 && Math.abs(st.v) < 6) {
-          const f = Math.max(0, left) / fare.total, base = Math.round((25 + 0.16 * fare.d) * (0.5 + 0.5 * f)), smooth = Vitals.hp >= fare.hp0 - 0.5, tip = smooth ? Math.round(base * 0.25) : 0;
+          const f = Math.max(0, left) / fare.total, wage = typeof Character !== "undefined" ? Character.mod("wage") : 1, base = Math.round((25 + 0.16 * fare.d) * (0.5 + 0.5 * f) * wage), smooth = Vitals.hp >= fare.hp0 - 0.5, tip = smooth ? Math.round(base * 0.25) : 0;
           Vitals.coins += base + tip; Sfx.play("coin");
           toast(`Fare paid: ${base} denarii${tip ? ` and a ${tip} tip for a smooth ride` : ""}.`);
           fare = null; hide(); clearNav(); cooldown = 4;
@@ -99,7 +99,7 @@ const Fares = (() => {
       hudT -= dt;
       if (hudT <= 0) { hudT = 0.5; show(`✈ ${fare.pax} passenger${fare.pax === 1 ? "" : "s"} to ${fare.to.name}`, `${Math.round(d)} m to the ${cardinal(tp[0] - st.x, tp[1] - st.z)}. ${Math.max(0, Math.round(left))} s left. Land within ${fare.radius} m and stop.`); }
       if (d < fare.radius && st.alt < 1.2 && Math.abs(st.v) < 8) {
-        const f = Math.max(0, left) / fare.total, base = Math.round(fare.pax * (15 + fare.d / 25) * (0.5 + 0.5 * f)), smooth = Vitals.hp >= fare.hp0 - 0.5, tip = smooth ? Math.round(base * 0.2) : 0;
+        const f = Math.max(0, left) / fare.total, wage = typeof Character !== "undefined" ? Character.mod("wage") : 1, base = Math.round(fare.pax * (15 + fare.d / 25) * (0.5 + 0.5 * f) * wage), smooth = Vitals.hp >= fare.hp0 - 0.5, tip = smooth ? Math.round(base * 0.2) : 0;
         Vitals.coins += base + tip; Sfx.play("coin");
         toast(`The passengers pay ${base} denarii${tip ? ` and tip ${tip} for a smooth flight` : ""}.`);
         fare = null; hide(); clearNav(); cooldown = 4; still = 0;
